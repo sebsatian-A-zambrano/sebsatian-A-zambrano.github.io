@@ -3,158 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agente de IA no WhatsApp — como funciona, passo a passo</title>
+<title>Agente de IA no WhatsApp: como funciona, passo a passo</title>
+<meta name="description" content="O fluxo n8n do agente de IA no WhatsApp, peça por peça: o que cada etapa faz e o que dá para personalizar para a sua empresa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cor1:#7c3aed;--cor2:#ec4899;--cor3:#f59e0b;--verde:#25d366;--bg:#0f0a1e;--card:#1b1233;--txt:#f5f0ff;--mut:#b8a9d9}
+/* Hallmark · v2.0.0 · theme: custom (by request) · genre: editorial · posture: restrained · hero: ledge · nav: wordmark + one link · footer: single line · signature: numbered n8n node rail on technical paper */
+/* critique: generic purple-pink gradient, emoji icons and tracked-capital labels removed; deep green is the only accent, mono is reserved for node names */
+:root{
+  --paper:#f6f4ee;
+  --surface:#fffdf8;
+  --surface-2:#efece2;
+  --ink:#1c2420;
+  --muted:#55615a;
+  --green:#0b3d2e;
+  --green-soft:#e3ede4;
+  --line:#d8d3c4;
+  --line-strong:#b9b29c;
+  --chat-in:#fdfcf6;
+  --chat-out:#d9ecd9;
+  --focus:#0b6e4f;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --radius:10px;
+  --radius-sm:6px;
+  --wrap:1120px;
+  --col:760px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
-h1,h2,h3{font-family:'Fraunces',serif}
-.grad{background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;backdrop-filter:blur(14px);background:rgba(15,10,30,.65);border-bottom:1px solid rgba(255,255,255,.08)}
-.logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700}
-nav a{color:var(--txt);text-decoration:none;font-weight:500;font-size:.95rem}
-nav a:hover{color:var(--cor2)}
-.hero{padding:150px 5vw 40px;text-align:center;position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 9s ease-in-out infinite;pointer-events:none}
-.b1{width:440px;height:440px;background:var(--cor1);top:-140px;left:-120px}
-.b2{width:380px;height:380px;background:var(--cor2);top:60px;right:-120px;animation-delay:-3s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
-.badge{display:inline-block;padding:8px 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;background:rgba(255,255,255,.06);position:relative;z-index:2}
-.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;max-width:860px;margin:0 auto;position:relative;z-index:2}
-.hero p{color:var(--mut);font-size:clamp(1rem,2.3vw,1.25rem);max-width:660px;margin:22px auto 0;position:relative;z-index:2}
-.hint{margin-top:26px;font-size:.95rem;color:var(--cor3);font-weight:600;position:relative;z-index:2}
-.fluxo{max-width:760px;margin:30px auto 0;padding:20px 5vw 10px;position:relative}
-.linha{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(180deg,var(--verde),var(--cor1),var(--cor2),var(--cor3));border-radius:3px;opacity:.55}
-.linha::after{content:'';position:absolute;left:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(236,72,153,.8);transform:translateX(-50%);animation:pulso 5.5s linear infinite}
-@keyframes pulso{0%{top:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{top:calc(100% - 13px);opacity:0}}
-.passo{position:relative;width:calc(50% - 44px);margin:0 0 34px;opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
-.passo.vis{opacity:1;transform:none}
-.passo.esq{margin-right:auto}
-.passo.dir{margin-left:auto}
-.ponto{position:absolute;top:30px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--cor2);z-index:2}
-.esq .ponto{right:-54px}.dir .ponto{left:-54px}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px 22px 18px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left;width:100%;color:var(--txt);font-family:inherit}
-.card:hover{transform:translateY(-4px);border-color:rgba(236,72,153,.55);box-shadow:0 18px 44px rgba(124,58,237,.35)}
-.num{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cor3);margin-bottom:10px}
-.ico{font-size:1.7rem;display:block;margin-bottom:8px}
-.card h3{font-size:1.35rem;margin-bottom:8px}
-.card .resumo{color:var(--mut);font-size:.98rem;line-height:1.55}
-.detalhe{max-height:0;overflow:hidden;transition:max-height .5s ease}
-.passo.aberto .detalhe{max-height:520px}
-.detalhe-in{padding-top:16px;border-top:1px dashed rgba(255,255,255,.16);margin-top:16px}
-.detalhe p{font-size:.95rem;line-height:1.6;color:#e7ddff;margin-bottom:12px}
-.custom{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.55}
-.custom b{color:var(--verde)}
-.abrir{margin-top:14px;font-size:.85rem;font-weight:700;color:var(--cor2)}
-.passo.aberto .abrir .mais{display:none}
-.passo:not(.aberto) .abrir .menos{display:none}
-.exemplo{max-width:760px;margin:26px auto 0;padding:0 5vw}
-.exemplo .caixa{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(236,72,153,.18));border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:34px 30px;text-align:center}
-.exemplo h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
-.exemplo p{color:var(--mut);line-height:1.65;max-width:560px;margin:0 auto}
-.chat{max-width:430px;margin:26px auto 0;text-align:left;display:flex;flex-direction:column;gap:10px}
-.msg{padding:12px 16px;border-radius:16px;font-size:.95rem;line-height:1.5;max-width:86%}
-.msg.cliente{background:#2a1d4d;align-self:flex-start;border-bottom-left-radius:4px}
-.msg.agente{background:#075e54;align-self:flex-end;border-bottom-right-radius:4px}
-.msg small{display:block;opacity:.65;font-size:.72rem;margin-top:5px;text-align:right}
-.cta{max-width:760px;margin:0 auto;padding:56px 5vw 90px;text-align:center}
-.cta h2{font-size:clamp(1.8rem,4.5vw,2.7rem);margin-bottom:16px}
-.cta p{color:var(--mut);line-height:1.65;max-width:580px;margin:0 auto 30px}
-.btn{display:inline-block;padding:15px 32px;border-radius:999px;background:linear-gradient(90deg,var(--cor1),var(--cor2));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(236,72,153,.4);transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(236,72,153,.55)}
-footer{padding:28px 5vw;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:var(--mut);font-size:.9rem}
-@media(max-width:700px){
- .linha{left:22px}
- .passo{width:calc(100% - 56px);margin-left:56px!important}
- .ponto{left:-44px!important;right:auto!important}
- .hero{padding-top:120px}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{
+  overflow-x:clip;
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--radius-sm)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:24px;padding-right:24px}
+
+/* nav */
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.logo span{color:var(--green)}
+nav a{font-size:15px;font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{padding:64px 0 48px}
+.hero .col{max-width:var(--col)}
+h1{text-wrap:balance;font-size:clamp(32px,5.4vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:700;overflow-wrap:break-word;min-width:0}
+.hero p{color:var(--muted);font-size:18px;margin-top:20px;max-width:620px}
+.btn{
+  display:inline-block;margin-top:32px;padding:16px 24px;border-radius:var(--radius);
+  background:var(--green);color:var(--surface);font-weight:600;white-space:nowrap;font-size:16px;text-decoration:none;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.btn:hover{transform:translateY(-2px);opacity:.94}
+.btn:active,.btn-secundario:active,.passo-btn:active{opacity:.75;transform:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* fluxo: trilho numerado dos nós */
+.fluxo{padding:16px 0 8px}
+.fluxo .col{max-width:var(--col)}
+h2{text-wrap:balance;font-size:clamp(24px,3.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:700;overflow-wrap:break-word;min-width:0}
+.sec-intro{color:var(--muted);margin-top:12px;max-width:620px}
+ol.passos{list-style:none;margin-top:40px;position:relative}
+ol.passos::before{
+  content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:var(--line-strong);
+}
+.passo{position:relative;padding-left:64px;padding-bottom:16px}
+.passo:last-child{padding-bottom:0}
+.no-disc{
+  position:absolute;left:0;top:20px;width:40px;height:40px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--green);color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:15px;font-weight:600;z-index:1;
+}
+.passo.aberto .no-disc{background:var(--green);color:var(--surface)}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.passo-btn{
+  display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  font-family:var(--font-body);color:var(--ink);padding:20px 24px;border-radius:var(--radius);
+  transition:opacity .2s ease;
+}
+.passo-btn:hover{opacity:.82}
+.no-nome{font-family:var(--font-mono);font-size:13px;color:var(--green);display:block;margin-bottom:8px}
+.passo-btn h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+.resumo{display:block;color:var(--muted);font-size:15px;margin-top:8px}
+.abrir{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600;color:var(--green)}
+.abrir svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+.passo.aberto .abrir svg{transform:rotate(180deg)}
+.painel{padding:0 24px 24px}
+.painel[hidden]{display:none}
+noscript .painel{padding-top:20px}
+.painel-in{border-top:1px solid var(--line);padding-top:16px;animation:surge .25s ease}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.painel p{font-size:15px;color:var(--ink)}
+.personalizavel{
+  margin-top:16px;background:var(--green-soft);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:16px;font-size:15px;
+}
+.personalizavel strong{color:var(--green);display:block;margin-bottom:4px;font-weight:600}
+
+/* exemplo de conversa */
+.exemplo{padding:64px 0 8px}
+.exemplo .col{max-width:var(--col)}
+.chat-caixa{
+  margin-top:32px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;
+}
+.chat{display:flex;flex-direction:column;gap:8px;max-width:480px}
+.msg{padding:12px 16px;border-radius:var(--radius);font-size:15px;line-height:1.5;max-width:88%;border:1px solid var(--line)}
+.msg.cliente{background:var(--chat-in);align-self:flex-start;border-bottom-left-radius:var(--radius-sm)}
+.msg.agente{background:var(--chat-out);align-self:flex-end;border-bottom-right-radius:var(--radius-sm)}
+.msg small{display:block;color:var(--muted);font-size:12px;margin-top:4px;text-align:right}
+.chat-nota{color:var(--muted);font-size:14px;margin-top:16px}
+
+/* fechamento */
+.fechamento{padding:64px 0 72px}
+.fechamento .col{max-width:var(--col)}
+.fechamento p{color:var(--muted);margin-top:16px;max-width:620px}
+.btn-secundario{
+  display:inline-block;margin-top:32px;padding:16px 24px;border-radius:var(--radius);
+  border:1px solid var(--green);color:var(--green);font-weight:600;font-size:16px;text-decoration:none;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.btn-secundario:hover{transform:translateY(-2px);opacity:.85}
+
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:14px}
+
+@media (max-width:640px){
+  .hero{padding:40px 0 32px}
+  .passo{padding-left:56px}
+  .passo-btn{padding:16px}
+  .painel{padding:0 16px 16px}
+  .chat-caixa{padding:16px}
+  .msg{max-width:94%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<nav><span class="logo">Sebastian <span class="grad">Zambrano</span></span><a href="index.html">← Todos os modelos</a></nav>
+<nav>
+  <div class="wrap">
+    <span class="logo">Sebastian <span>Zambrano</span></span>
+    <a href="index.html">Todos os modelos</a>
+  </div>
+</nav>
 
 <header class="hero">
- <div class="blob b1"></div><div class="blob b2"></div>
- <span class="badge">Agente de IA no WhatsApp · n8n</span>
- <h1>Seu negócio atendendo <span class="grad">24 horas</span>, sem perder cliente</h1>
- <p>Este é o fluxo real que eu monto para a sua empresa. Cada etapa abaixo é uma peça do sistema — clique em cada uma para ver o que ela faz e o que dá para personalizar com a cara do seu negócio.</p>
- <p class="hint">👇 Siga o caminho da mensagem, passo a passo</p>
+  <div class="wrap"><div class="col">
+    <h1>WhatsApp atendendo mesmo com a loja fechada</h1>
+    <p>O fluxo que monto para a sua empresa, peça por peça. Abra cada etapa e veja o que dá para personalizar.</p>
+    <a class="btn" href="#fluxo">Ver o fluxo passo a passo</a>
+  </div></div>
 </header>
 
-<main class="fluxo" id="fluxo">
- <div class="linha"></div>
-</main>
+<main>
+<section class="fluxo" id="fluxo">
+  <div class="wrap"><div class="col">
+    <h2>O caminho de uma mensagem</h2>
+    <p class="sec-intro">Oito peças em sequência: a mensagem entra na primeira, a resposta sai na sétima e a oitava é o plano B.</p>
+    <ol class="passos" id="passos"></ol>
+    <noscript>
+      <ol class="passos">
+        <li class="passo"><span class="no-disc">1</span><div class="cartao"><div class="painel"><p><strong>O cliente manda mensagem.</strong> Tudo começa no WhatsApp que o seu cliente já usa, a qualquer hora, mesmo com a loja fechada. Personalizável: o número atual da empresa ou um número dedicado ao agente.</p></div></div></li>
+        <li class="passo"><span class="no-disc">2</span><div class="cartao"><div class="painel"><p><strong>O n8n recebe na hora.</strong> Um porteiro digital captura a mensagem e dispara o fluxo automaticamente, sem ninguém olhando o celular. Personalizável: ligar o mesmo fluxo a Instagram, site ou e-mail depois.</p></div></div></li>
+        <li class="passo"><span class="no-disc">3</span><div class="cartao"><div class="painel"><p><strong>Configuração do seu negócio.</strong> Serviços, preços, horários, endereço e tom de voz moram aqui; o agente só responde com base nisso. Personalizável: tudo isso, inclusive o jeito de falar.</p></div></div></li>
+        <li class="passo"><span class="no-disc">4</span><div class="cartao"><div class="painel"><p><strong>A inteligência artificial pensa.</strong> Ela entende a pergunta em linguagem natural e monta a resposta com os dados da sua empresa. Personalizável: o nível de autonomia, chamando você nos assuntos delicados.</p></div></div></li>
+        <li class="passo"><span class="no-disc">5</span><div class="cartao"><div class="painel"><p><strong>É um agendamento?</strong> O fluxo percebe quando o cliente quer marcar horário e trata isso como prioridade. Personalizável: vale para agendamento, pedido ou orçamento.</p></div></div></li>
+        <li class="passo"><span class="no-disc">6</span><div class="cartao"><div class="painel"><p><strong>Registro automático.</strong> O agendamento fica salvo em planilha ou agenda e você é avisado. Personalizável: planilha Google, agenda ou o sistema que você já usa, com lembrete ao cliente.</p></div></div></li>
+        <li class="passo"><span class="no-disc">7</span><div class="cartao"><div class="painel"><p><strong>Resposta no WhatsApp do cliente.</strong> A resposta volta pelo mesmo WhatsApp, em segundos. Personalizável: boas-vindas, assinatura da loja e catálogo com fotos.</p></div></div></li>
+        <li class="passo"><span class="no-disc">8</span><div class="cartao"><div class="painel"><p><strong>Se algo falhar, ninguém fica sem resposta.</strong> O cliente recebe uma mensagem de segurança e você é avisado para assumir. Personalizável: a mensagem de segurança e quando você quer ser chamado.</p></div></div></li>
+      </ol>
+    </noscript>
+  </div></div>
+</section>
 
 <section class="exemplo">
- <div class="caixa">
-  <h2>Na prática, é assim</h2>
-  <p>Um cliente chama fora do horário. Em segundos, o agente responde com os dados da sua empresa e já deixa o agendamento registrado para você.</p>
-  <div class="chat">
-   <div class="msg cliente">Oi! Vocês têm horário amanhã de manhã? Quanto custa?<small>21:47</small></div>
-   <div class="msg agente">Oi! 😊 Temos sim: amanhã às 9h ou 10h30. O serviço custa R$ 80 e leva uns 40 minutos. Qual horário fica melhor para você?<small>21:47 ✓✓</small></div>
-   <div class="msg cliente">Pode ser 9h!<small>21:48</small></div>
-   <div class="msg agente">Perfeito, agendado para amanhã às 9h ✅ Te mando um lembrete antes. Até lá!<small>21:48 ✓✓</small></div>
-  </div>
- </div>
+  <div class="wrap"><div class="col">
+    <h2>Na prática, à noite</h2>
+    <p class="sec-intro">O cliente chama fora do horário e, em segundos, recebe resposta e agendamento registrado.</p>
+    <div class="chat-caixa">
+      <div class="chat">
+        <div class="msg cliente">Oi! Vocês têm horário amanhã de manhã? Quanto custa?<small>21:47</small></div>
+        <div class="msg agente">Oi! Temos sim: amanhã às 9h ou 10h30. O serviço custa R$ 80 e leva uns 40 minutos. Qual horário fica melhor para você?<small>21:47</small></div>
+        <div class="msg cliente">Pode ser 9h!<small>21:48</small></div>
+        <div class="msg agente">Perfeito, agendado para amanhã às 9h. Te mando um lembrete antes. Até lá!<small>21:48</small></div>
+      </div>
+      <p class="chat-nota">Conversa de exemplo, com dados fictícios. Na sua empresa, entram os seus serviços, preços e horários.</p>
+    </div>
+  </div></div>
 </section>
 
-<section class="cta">
- <h2>Tenho este modelo <span class="grad">já pronto</span></h2>
- <p>Ele só precisa dos dados da sua empresa: serviços, preços, horários e o seu jeito de falar com o cliente. O que você gostaria de mudar para ter mais a cara da sua empresa?</p>
- <a class="btn" href="index.html">Ver os outros modelos</a>
+<section class="fechamento">
+  <div class="wrap"><div class="col">
+    <h2>Tenho este modelo já pronto, o que você gostaria de mudar para ter mais a cara da sua empresa?</h2>
+    <p>Ele só precisa dos seus serviços, preços, horários e jeito de falar. Me conte o que mudaria.</p>
+    <a class="btn-secundario" href="index.html">Ver os outros modelos</a>
+  </div></div>
 </section>
+</main>
 
-<footer>Modelo demonstrativo — fluxo n8n + IA · Sebastian Zambrano</footer>
+<footer>
+  <div class="wrap">Modelo demonstrativo, fluxo n8n com IA. Sebastian Zambrano, atendo todo o Brasil.</div>
+</footer>
 
 <script>
+/* Edite os textos aqui: cada objeto é uma peça do fluxo, na ordem em que a
+   mensagem passa por ela. "no" é o nome técnico do nó no n8n. */
 const PASSOS=[
- {ico:'💬',titulo:'O cliente manda mensagem',resumo:'Tudo começa no WhatsApp que o seu cliente já usa — sem baixar aplicativo, sem cadastro.',
+ {no:'whatsapp.trigger',titulo:'O cliente manda mensagem',
+  resumo:'Tudo começa no WhatsApp que o seu cliente já usa, sem baixar aplicativo e sem cadastro.',
   detalhe:'O cliente chama no número da sua loja, a qualquer hora: noite, fim de semana, feriado. A mensagem entra no sistema na mesma hora, mesmo com a loja fechada.',
   custom:'O número pode ser o WhatsApp atual da sua empresa ou um número dedicado só para o agente.'},
- {ico:'⚡',titulo:'O n8n recebe na hora',resumo:'Um "porteiro digital" (webhook) captura a mensagem e dispara o fluxo automaticamente.',
-  detalhe:'Uso o n8n, uma ferramenta profissional de automação. Assim que a mensagem chega, o fluxo acorda sozinho — ninguém precisa estar olhando o celular.',
+ {no:'n8n.webhook',titulo:'O n8n recebe na hora',
+  resumo:'Um porteiro digital captura a mensagem e dispara o fluxo automaticamente.',
+  detalhe:'Uso o n8n, uma ferramenta profissional de automação. Assim que a mensagem chega, o fluxo acorda sozinho. Ninguém precisa estar olhando o celular.',
   custom:'Dá para ligar o mesmo fluxo a outros canais depois: Instagram, site ou e-mail.'},
- {ico:'🏪',titulo:'Configuração do seu negócio',resumo:'Aqui mora a identidade da sua empresa: serviços, preços, horários, endereço e tom de voz.',
-  detalhe:'Esta é a peça que personalizamos juntos. O agente só responde com base nestas informações — ele não inventa preço nem promete o que a sua empresa não faz.',
+ {no:'config.negocio',titulo:'Configuração do seu negócio',
+  resumo:'Aqui mora a identidade da sua empresa: serviços, preços, horários, endereço e tom de voz.',
+  detalhe:'Esta é a peça que personalizamos juntos. O agente só responde com base nestas informações. Ele não inventa preço nem promete o que a sua empresa não faz.',
   custom:'Nome, serviços, preços, horários, formas de pagamento, promoções e até o jeito de falar: formal, descontraído, com emojis ou sem.'},
- {ico:'🤖',titulo:'A inteligência artificial pensa',resumo:'A IA lê a pergunta, entende o que o cliente quer e monta a resposta usando os dados da sua empresa.',
-  detalhe:'A IA entende linguagem natural: "tem horário amanhã?", "quanto custa?", "vocês entregam?" — e responde como uma pessoa da sua equipe responderia, em segundos.',
+ {no:'ia.resposta',titulo:'A inteligência artificial pensa',
+  resumo:'A IA lê a pergunta, entende o que o cliente quer e monta a resposta usando os dados da sua empresa.',
+  detalhe:'A IA entende linguagem natural: "tem horário amanhã?", "quanto custa?", "vocês entregam?". E responde como uma pessoa da sua equipe responderia, em segundos.',
   custom:'Podemos ajustar o nível de autonomia: responder tudo sozinho ou chamar você nos assuntos delicados.'},
- {ico:'📅',titulo:'É um agendamento?',resumo:'O fluxo percebe quando o cliente quer marcar horário e trata isso como prioridade.',
-  detalhe:'Se a conversa é só uma dúvida, o agente responde e pronto. Se o cliente quer agendar, o fluxo segue o caminho de registro para nada ficar perdido na conversa.',
+ {no:'fluxo.condicao',titulo:'É um agendamento?',
+  resumo:'O fluxo percebe quando o cliente quer marcar horário e trata isso como prioridade.',
+  detalhe:'Se a conversa é só uma dúvida, o agente responde e pronto. Se o cliente quer agendar, o fluxo segue o caminho de registro, para nada ficar perdido na conversa.',
   custom:'Vale para agendamento, pedido, orçamento ou qualquer ação importante do seu negócio.'},
- {ico:'🗂️',titulo:'Registro automático',resumo:'O agendamento fica salvo e você é avisado — nada depende de anotar no papel.',
+ {no:'registro.planilha',titulo:'Registro automático',
+  resumo:'O agendamento fica salvo e você é avisado. Nada depende de anotar no papel.',
   detalhe:'Cada agendamento ou pedido é registrado em planilha ou agenda, com nome, telefone, serviço e horário. Você recebe o aviso e só precisa atender o cliente.',
-  custom:'Planilha Google, agenda, sistema que você já usa — e lembrete automático para o cliente não faltar.'},
- {ico:'✅',titulo:'Resposta no WhatsApp do cliente',resumo:'A resposta volta pelo mesmo WhatsApp, em segundos, como se fosse a sua equipe.',
-  detalhe:'Para o cliente, a experiência é simples: chamou, foi atendido, resolveu. Atendimento rápido é o que faz ele comprar de você e não do concorrente.',
+  custom:'Planilha Google, agenda, sistema que você já usa, e lembrete automático para o cliente não faltar.'},
+ {no:'whatsapp.enviar',titulo:'Resposta no WhatsApp do cliente',
+  resumo:'A resposta volta pelo mesmo WhatsApp, em segundos, como se fosse a sua equipe.',
+  detalhe:'Para o cliente, a experiência é simples: chamou, foi atendido, resolveu. Atendimento rápido é o que faz ele comprar de você, e não do concorrente.',
   custom:'Mensagem de boas-vindas, assinatura da loja e até catálogo com fotos dos produtos.'},
- {ico:'🛟',titulo:'Se algo falhar, ninguém fica sem resposta',resumo:'Existe um plano B: mensagem de segurança e aviso para você assumir a conversa.',
+ {no:'fluxo.erro',titulo:'Se algo falhar, ninguém fica sem resposta',
+  resumo:'Existe um plano B: mensagem de segurança e aviso para você assumir a conversa.',
   detalhe:'Se a IA ou a conexão falhar, o cliente recebe uma mensagem educada dizendo que já retornamos, e você é avisado para continuar o atendimento manualmente.',
   custom:'Você define a mensagem de segurança e quando quer ser chamado para assumir.'}
 ];
-const fluxo=document.getElementById('fluxo');
-PASSOS.forEach((p,i)=>{
- const d=document.createElement('div');
- d.className='passo '+(i%2?'dir':'esq');
- d.innerHTML=`<span class="ponto"></span><button class="card" type="button">
-  <span class="num">Passo ${i+1} de ${PASSOS.length}</span>
-  <span class="ico">${p.ico}</span>
-  <h3>${p.titulo}</h3>
-  <p class="resumo">${p.resumo}</p>
-  <div class="detalhe"><div class="detalhe-in"><p>${p.detalhe}</p>
-  <div class="custom"><b>Personalizável:</b> ${p.custom}</div></div></div>
-  <div class="abrir"><span class="mais">Clique para ver como funciona +</span><span class="menos">Fechar −</span></div>
- </button>`;
- d.querySelector('.card').addEventListener('click',()=>d.classList.toggle('aberto'));
- fluxo.appendChild(d);
+
+const lista=document.getElementById('passos');
+const chevron='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+
+PASSOS.forEach(function(p,i){
+  const li=document.createElement('li');
+  li.className='passo';
+  const btnId='passo-btn-'+(i+1), painelId='passo-painel-'+(i+1);
+  li.innerHTML=
+    '<span class="no-disc" aria-hidden="true">'+(i+1)+'</span>'+
+    '<div class="cartao">'+
+      '<button class="passo-btn" type="button" id="'+btnId+'" aria-expanded="false" aria-controls="'+painelId+'">'+
+        '<span class="no-nome">'+p.no+'</span>'+
+        '<h3>'+p.titulo+'</h3>'+
+        '<span class="resumo">'+p.resumo+'</span>'+
+        '<span class="abrir"><span class="abrir-txt">Ver como funciona</span>'+chevron+'</span>'+
+      '</button>'+
+      '<div class="painel" id="'+painelId+'" role="region" aria-labelledby="'+btnId+'" hidden>'+
+        '<div class="painel-in">'+
+          '<p>'+p.detalhe+'</p>'+
+          '<div class="personalizavel"><strong>Personalizável</strong>'+p.custom+'</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  const btn=li.querySelector('.passo-btn');
+  const painel=li.querySelector('.painel');
+  const txt=li.querySelector('.abrir-txt');
+  btn.addEventListener('click',function(){
+    const aberto=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!aberto));
+    painel.hidden=aberto;
+    li.classList.toggle('aberto',!aberto);
+    txt.textContent=aberto?'Ver como funciona':'Fechar';
+  });
+  lista.appendChild(li);
 });
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.18});
-document.querySelectorAll('.passo').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>

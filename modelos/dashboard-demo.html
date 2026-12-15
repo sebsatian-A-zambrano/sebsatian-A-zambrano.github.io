@@ -3,144 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard de Vendas e Estoque — Demonstração</title>
+<meta name="description" content="Painel demonstrativo de vendas, estoque e clientes para uma distribuidora fictícia, com dados de exemplo.">
+<title>Dashboard de vendas e estoque: demonstração</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
 <style>
-:root{--cor1:#7c3aed;--cor2:#ec4899;--cor3:#f59e0b;--bg:#0f0a1e;--card:#1b1233;--txt:#f5f0ff;--mut:#b8a9d9;--ok:#34d399;--warn:#fbbf24;--crit:#fb7185}
+/* Hallmark · genre: modern-minimal · scope: app · theme: custom utilitarian operations · anchor: rust on warm grey · nav: app-bar · footer: plain note */
+/* Critique: distinct from the landing demos — no gradient system, no emoji headings, status carried by shape plus label, numbers tabular throughout. */
+:root{
+  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f2efe9;
+  --surface:#fbfaf6;
+  --surface-2:#ece7dc;
+  --ink:#2a251e;
+  --muted:#6e6558;
+  --line:#dcd4c5;
+  --line-strong:#c4b9a4;
+  --anchor:#a84e12;
+  --anchor-ink:#8c3f0d;
+  --anchor-soft:#f5e2d2;
+  --bar:#c9bda6;
+  --ok:#2f6b4f;
+  --ok-soft:#e0ece3;
+  --warn:#7d5600;
+  --warn-soft:#f3e8c8;
+  --crit:#9c2b1f;
+  --crit-soft:#f4ddd6;
+  --focus:#a84e12;
+  --selection-bg:#f0d3b8;
+  --selection-ink:#2a251e;
+  --scroll-thumb:#c4b9a4;
+  --scroll-track:#ece7dc;
+  --radius:8px;
+  --radius-chip:6px;
+  --space-0:4px;
+  --space-1:8px;
+  --space-1h:12px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --container:1240px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
-h1,h2,h3{font-family:'Fraunces',serif}
-.grad{background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.45;animation:float 10s ease-in-out infinite;pointer-events:none;z-index:0}
-.b1{width:460px;height:460px;background:var(--cor1);top:-140px;left:-140px}
-.b2{width:420px;height:420px;background:var(--cor2);bottom:-140px;right:-120px;animation-delay:-3s}
-.b3{width:280px;height:280px;background:var(--cor3);top:45%;left:60%;animation-delay:-6s;opacity:.28}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 5vw;backdrop-filter:blur(14px);background:rgba(15,10,30,.68);border-bottom:1px solid rgba(255,255,255,.08)}
-.logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700}
-.live{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.06)}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 11px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-nav .data{color:var(--mut);font-size:.9rem;text-transform:capitalize}
-main{position:relative;z-index:1;max-width:1220px;margin:auto;padding:44px 5vw 70px;display:grid;gap:26px}
-.hero h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.08}
-.hero p{color:var(--mut);margin-top:12px;font-size:clamp(1rem,2.2vw,1.15rem);max-width:680px;line-height:1.6}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:22px}
-.card{background:linear-gradient(160deg,var(--card),#140d2a);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:28px;transition:transform .35s,border-color .35s,box-shadow .35s}
-.card:hover{transform:translateY(-7px);border-color:var(--cor2);box-shadow:0 24px 50px rgba(124,58,237,.35)}
-.card h3{font-size:1.3rem;margin-bottom:6px}
-.card .sub{color:var(--mut);font-size:.9rem;margin-bottom:20px;line-height:1.5}
-.kpi .ic{font-size:1.7rem;margin-bottom:12px}
-.kpi small{color:var(--mut);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem}
-.kpi b{display:block;font-size:clamp(1.7rem,3.4vw,2.25rem);margin:7px 0 10px;font-weight:800}
-.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
-.chip.up{background:rgba(52,211,153,.16);color:var(--ok)}
-.chip.down{background:rgba(251,113,133,.16);color:var(--crit)}
-.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:22px}
-.bars{display:flex;align-items:flex-end;gap:clamp(8px,2.5vw,26px);height:240px;padding-top:34px;border-bottom:1px solid rgba(255,255,255,.14)}
-.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:9px;min-width:0}
-.bar-val{font-size:.82rem;font-weight:700;color:var(--mut);white-space:nowrap}
-.bar{width:100%;max-width:64px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--cor3),var(--cor2) 55%,var(--cor1));height:0;transition:height 1.2s cubic-bezier(.22,1,.36,1);box-shadow:0 12px 28px rgba(236,72,153,.32)}
-.bar:hover{filter:brightness(1.25)}
-.bar-col span{font-size:.85rem;color:var(--mut);font-weight:600;margin-bottom:-34px}
-.meses{height:34px}
-.top-item{margin:17px 0}
-.top-item .row{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;margin-bottom:7px}
-.top-item .row b{white-space:nowrap}
-.track{background:rgba(255,255,255,.1);border-radius:999px;height:11px;overflow:hidden}
-.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));transition:width 1.3s cubic-bezier(.22,1,.36,1)}
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:620px}
-th{color:var(--mut);text-align:left;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.14)}
-td{padding:14px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:rgba(255,255,255,.045)}
-.badge{padding:4px 13px;border-radius:999px;font-size:.8rem;font-weight:800;white-space:nowrap}
-.badge.crit{background:rgba(251,113,133,.18);color:var(--crit)}
-.badge.warn{background:rgba(251,191,36,.16);color:var(--warn)}
-.badge.ok{background:rgba(52,211,153,.16);color:var(--ok)}
-.cliente{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.cliente:last-child{border-bottom:none}
-.cliente b{display:block}
-.cliente span{color:var(--mut);font-size:.88rem}
-.meta-num{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.meta-num b{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:800}
-.meta-track{background:rgba(255,255,255,.1);border-radius:999px;height:22px;overflow:hidden}
-.meta-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));background-size:200% 100%;animation:shine 2.6s linear infinite;transition:width 1.5s cubic-bezier(.22,1,.36,1)}
-@keyframes shine{to{background-position:200% 0}}
-.meta-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:.92rem;margin-top:13px}
-footer{position:relative;z-index:1;text-align:center;padding:36px 5vw 46px;color:var(--mut);border-top:1px solid rgba(255,255,255,.08);font-size:.92rem;line-height:1.7}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-@media(max-width:640px){main{padding:32px 5vw 54px}.card{padding:22px}.bars{height:205px}nav .data{display:none}}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{
+  overflow-x:clip;
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.5;
+  caret-color:var(--anchor);
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+::selection{background:var(--selection-bg);color:var(--selection-ink)}
+.num,td,.kpi-value,.bar-val,.meta-pct,.top-pct{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button{font-family:var(--font-sans);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;transition:none}
+
+/* Barra superior do painel */
+.appbar{border-bottom:1px solid var(--line);background:var(--surface)}
+.appbar-inner{
+  max-width:var(--container);margin:0 auto;padding:var(--space-2) var(--space-3);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;
+}
+.brand{display:flex;align-items:baseline;gap:var(--space-1h);min-width:0;flex-wrap:wrap}
+.brand-name{font-size:1.0625rem;font-weight:700;overflow-wrap:break-word;min-width:0}
+.brand-place{color:var(--muted);font-size:.875rem}
+.appbar-actions{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.updated{color:var(--muted);font-size:.875rem}
+.btn{
+  background:var(--surface);color:var(--anchor-ink);border:1px solid var(--line-strong);
+  border-radius:var(--radius-chip);padding:var(--space-1) var(--space-2);font-size:.875rem;font-weight:600;
+  transition:border-color 200ms ease,background-color 200ms ease,transform 200ms ease;
+}
+.btn:hover{border-color:var(--anchor);background:var(--anchor-soft)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+main{max-width:var(--container);margin:0 auto;padding:var(--space-4) var(--space-3) 56px;display:grid;gap:var(--space-3)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.15;font-weight:700;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+.page-head p{color:var(--muted);margin-top:var(--space-1);max-width:62ch;text-wrap:pretty}
+.demo-note{
+  border:1px solid var(--line-strong);border-radius:var(--radius-chip);background:var(--surface-2);
+  padding:var(--space-1) var(--space-1h);font-size:.875rem;font-weight:600;white-space:nowrap;
+}
+
+/* Painéis */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-3);min-width:0}
+.panel h2{font-size:1.125rem;font-weight:700;line-height:1.3;overflow-wrap:break-word;min-width:0}
+.panel-sub{color:var(--muted);font-size:.9375rem;margin:var(--space-1) 0 var(--space-3);max-width:64ch;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-3)}
+.grid-even{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3)}
+
+/* Indicadores: faixa dividida, sem cartões soltos */
+.kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:clip;
+}
+.kpi{padding:var(--space-3);min-width:0}
+.kpi + .kpi{border-left:1px solid var(--line)}
+.kpi-label{color:var(--muted);font-size:.875rem;font-weight:500}
+.kpi-value{display:block;font-size:clamp(1.5rem,2.8vw,2rem);font-weight:700;line-height:1.2;margin:var(--space-1) 0 var(--space-1h);overflow-wrap:break-word}
+
+/* Chips de status: forma mais texto, nunca só cor ou ponto */
+.chip{
+  display:inline-flex;align-items:center;gap:var(--space-1);border-radius:var(--radius-chip);
+  padding:var(--space-0) var(--space-1h);font-size:.8125rem;font-weight:600;line-height:1.45;white-space:nowrap;
+}
+.chip::before{content:"";flex:none;width:8px;height:8px;background:currentColor}
+.chip-up{background:var(--ok-soft);color:var(--ok)}
+.chip-up::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.chip-down{background:var(--crit-soft);color:var(--crit)}
+.chip-down::before{clip-path:polygon(50% 100%,100% 0,0 0)}
+.chip-crit{background:var(--crit-soft);color:var(--crit)}
+.chip-crit::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.chip-warn{background:var(--warn-soft);color:var(--warn)}
+.chip-warn::before{border-radius:1px}
+.chip-ok{background:var(--ok-soft);color:var(--ok)}
+.chip-ok::before{border-radius:50%}
+
+/* Gráfico de barras: altura final no HTML, entrada por scaleY */
+.bars{
+  display:flex;align-items:flex-end;gap:clamp(var(--space-1),2.5vw,var(--space-4));
+  height:248px;padding-top:28px;border-bottom:1px solid var(--line-strong);
+}
+.bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:var(--space-1)}
+.bar-val{font-size:.8125rem;font-weight:600;color:var(--muted)}
+.bar{
+  width:100%;max-width:56px;height:calc(var(--h) * 1.6px);background:var(--bar);
+  border-radius:4px 4px 0 0;transform-origin:50% 100%;
+  transition:transform 700ms var(--ease),background-color 200ms ease;
+}
+.bar-col:last-child .bar{background:var(--anchor)}
+.bar-col:hover .bar{background:var(--anchor-ink)}
+.bar-month{font-size:.875rem;color:var(--muted);font-weight:500;margin-bottom:calc(var(--space-4) * -1)}
+.months-spacer{height:32px}
+.chart-note{color:var(--muted);font-size:.875rem;margin-top:var(--space-2)}
+
+/* Top produtos e meta: progresso por scaleX */
+.top-item{padding:var(--space-1h) 0;border-bottom:1px solid var(--line)}
+.top-item:first-child{padding-top:0}
+.top-item:last-child{border-bottom:0;padding-bottom:0}
+.top-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);font-size:.9375rem;margin-bottom:var(--space-1)}
+.top-pct{font-weight:700}
+.track{background:var(--surface-2);border-radius:4px;height:10px;overflow:clip}
+.fill{
+  height:100%;width:100%;background:var(--bar);border-radius:4px;
+  transform:scaleX(var(--w));transform-origin:0 50%;
+  transition:transform 800ms var(--ease);
+}
+.top-item:first-child .fill{background:var(--anchor)}
+
+/* Tabela de alertas */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem;min-width:600px}
+th{
+  text-align:left;color:var(--muted);font-size:.875rem;font-weight:600;
+  padding:var(--space-1) var(--space-1h) var(--space-1) 0;border-bottom:1px solid var(--line-strong);
+}
+td{padding:var(--space-1h) var(--space-1h) var(--space-1h) 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th:last-child,td:last-child{padding-right:0}
+tbody tr{transition:background-color 200ms ease}
+tbody tr:hover{background:var(--surface-2)}
+td .prod{font-weight:600}
+
+/* Clientes comprando menos */
+.cliente{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) 0;border-bottom:1px solid var(--line);
+}
+.cliente:first-child{padding-top:0}
+.cliente:last-child{border-bottom:0;padding-bottom:0}
+.cliente-name{display:block;font-weight:600}
+.cliente-detail{color:var(--muted);font-size:.875rem}
+
+/* Meta do mês */
+.meta-num{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-2)}
+.meta-pct{font-size:clamp(2rem,4.5vw,2.75rem);font-weight:700;line-height:1.1;color:var(--anchor-ink)}
+.meta-values{color:var(--muted);font-size:.9375rem}
+.meta-track{background:var(--surface-2);border-radius:4px;height:18px;overflow:clip}
+.meta-fill{
+  height:100%;width:100%;background:var(--anchor);border-radius:4px;
+  transform:scaleX(var(--w));transform-origin:0 50%;
+  transition:transform 900ms var(--ease);
+}
+.meta-foot{display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;color:var(--muted);font-size:.9375rem;margin-top:var(--space-1h)}
+
+footer{border-top:1px solid var(--line);background:var(--surface)}
+.footer-inner{
+  max-width:var(--container);margin:0 auto;padding:var(--space-3);
+  display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;
+  color:var(--muted);font-size:.875rem;
+}
+.footer-inner strong{color:var(--ink)}
+
+/* Entrada suave só com JS; sem JS tudo já está visível */
+.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity 500ms ease,transform 500ms var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .bar{transform:scaleY(0)}
+.js .in .bar{transform:scaleY(1)}
+.js .fill,.js .meta-fill{transform:scaleX(0)}
+.js .in .fill{transform:scaleX(var(--w))}
+.js .in .meta-fill{transform:scaleX(var(--w))}
+
+@media(max-width:960px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid,.grid-even{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  main{padding:var(--space-3) var(--space-2) 40px}
+  .appbar-inner,.footer-inner{padding-left:var(--space-2);padding-right:var(--space-2)}
+  .panel,.kpi{padding:var(--space-2)}
+  .bars{height:208px}
+  .bar{height:calc(var(--h) * 1.28px)}
+  .updated{display:none}
+  /* Tabela vira lista rotulada no celular, sem rolagem lateral */
+  table{min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:clip;clip-path:inset(50%);white-space:nowrap}
+  tbody tr{display:block;padding:var(--space-1h) 0;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  td{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:var(--space-0) 0;border-bottom:0;text-align:right}
+  td::before{content:attr(data-label);color:var(--muted);font-size:.875rem;font-weight:500;text-align:left}
+  td:first-child{padding-top:0}
+  td:first-child::before{display:none}
+  td:first-child .prod{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none;animation:none}
+  .js [data-reveal]{opacity:1;transform:none}
+  .js .bar{transform:scaleY(1)}
+  .js .fill{transform:scaleX(var(--w))}
+  .js .meta-fill{transform:scaleX(var(--w))}
+}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<nav>
-  <div class="logo" id="logo">Dashboard<span class="grad">.</span></div>
-  <span class="live"><i></i> Atualizado automaticamente</span>
-  <span class="data" id="data"></span>
-</nav>
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <span class="brand-name" id="brandName">Distribuidora Exemplo</span>
+      <span class="brand-place" id="brandPlace">Bauru/SP</span>
+    </div>
+    <div class="appbar-actions">
+      <span class="updated" id="updated">Painel de demonstração</span>
+      <button class="btn" type="button" id="refreshBtn">Atualizar painel</button>
+    </div>
+  </div>
+</header>
 
 <main>
-  <header class="hero reveal">
-    <h1 id="titulo"></h1>
-    <p>Vendas, estoque e clientes em um só lugar — sem planilha bagunçada e sem descobrir o problema quando já é tarde. Dados de demonstração.</p>
-  </header>
-
-  <section class="kpis" id="kpis"></section>
-
-  <section class="grid">
-    <div class="card reveal">
-      <h3>Vendas por mês <span class="grad">(R$ mil)</span></h3>
-      <p class="sub">Evolução dos últimos 6 meses. Passe o dedo ou o mouse sobre as barras.</p>
-      <div class="bars" id="grafico"></div>
-      <div class="meses"></div>
+  <div class="page-head" data-reveal>
+    <div>
+      <h1>Vendas, estoque e clientes do mês</h1>
+      <p>Os números da operação em uma tela só, para decidir a reposição e a cobrança de pedidos sem abrir cinco planilhas.</p>
     </div>
-    <div class="card reveal">
-      <h3>🏆 Top produtos</h3>
-      <p class="sub">Participação nas vendas do mês — saiba o que nunca pode faltar.</p>
-      <div id="top"></div>
-    </div>
-  </section>
+    <span class="demo-note">Dados fictícios de demonstração</span>
+  </div>
 
-  <section class="card reveal">
-    <h3>⚠️ Alertas de estoque</h3>
-    <p class="sub">O sistema avisa antes de acabar: quantos dias o estoque atual dura no ritmo de venda de hoje.</p>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>Produto</th><th>Estoque</th><th>Venda/dia</th><th>Acaba em</th><th>Status</th></tr></thead>
-      <tbody id="alertas"></tbody>
-    </table></div>
+  <!-- Conteúdo estático abaixo espelha o CONFIG: a página funciona sem JavaScript
+       e o script apenas atualiza os valores a partir do bloco CONFIG. -->
+  <section class="kpis" id="kpis" aria-label="Indicadores do mês" data-reveal>
+    <div class="kpi"><span class="kpi-label">Vendas do mês</span><span class="kpi-value num">R$ 184.320</span><span class="chip chip-up">+12,4% vs. mês anterior</span></div>
+    <div class="kpi"><span class="kpi-label">Pedidos hoje</span><span class="kpi-value num">87</span><span class="chip chip-up">+9 vs. ontem</span></div>
+    <div class="kpi"><span class="kpi-label">Estoque parado</span><span class="kpi-value num">R$ 23.450</span><span class="chip chip-up">−18% em 30 dias</span></div>
+    <div class="kpi"><span class="kpi-label">Clientes ativos</span><span class="kpi-value num">386</span><span class="chip chip-up">+23 novos clientes</span></div>
   </section>
 
   <section class="grid">
-    <div class="card reveal">
-      <h3>📉 Clientes comprando menos</h3>
-      <p class="sub">Quem reduziu os pedidos nos últimos 60 dias — chame no WhatsApp antes de perder o cliente.</p>
-      <div id="clientes"></div>
+    <div class="panel" data-reveal>
+      <h2>Vendas por mês</h2>
+      <p class="panel-sub">Faturamento mensal em milhares de reais, últimos seis meses.</p>
+      <div class="bars" id="grafico" role="img" aria-label="Gráfico de barras: vendas de julho a dezembro, de 118 a 184 mil reais.">
+        <div class="bar-col"><span class="bar-val">118</span><div class="bar" style="--h:64"></div><span class="bar-month">Jul</span></div>
+        <div class="bar-col"><span class="bar-val">126</span><div class="bar" style="--h:68"></div><span class="bar-month">Ago</span></div>
+        <div class="bar-col"><span class="bar-val">121</span><div class="bar" style="--h:66"></div><span class="bar-month">Set</span></div>
+        <div class="bar-col"><span class="bar-val">139</span><div class="bar" style="--h:76"></div><span class="bar-month">Out</span></div>
+        <div class="bar-col"><span class="bar-val">158</span><div class="bar" style="--h:86"></div><span class="bar-month">Nov</span></div>
+        <div class="bar-col"><span class="bar-val">184</span><div class="bar" style="--h:100"></div><span class="bar-month">Dez</span></div>
+      </div>
+      <div class="months-spacer"></div>
+      <p class="chart-note">Valores em R$ mil. Dezembro é o mês corrente, ainda em aberto.</p>
     </div>
-    <div class="card reveal">
-      <h3>🎯 Meta do mês</h3>
-      <p class="sub" id="metaSub"></p>
-      <div class="meta-num"><b class="grad" id="metaPct">0%</b><span id="metaValores" style="color:var(--mut)"></span></div>
-      <div class="meta-track"><div class="meta-fill" id="metaFill"></div></div>
-      <div class="meta-foot"><span id="metaFalta"></span><span id="metaRitmo"></span></div>
+
+    <div class="panel" data-reveal>
+      <h2>Produtos que mais vendem</h2>
+      <p class="panel-sub">Participação de cada item nas vendas do mês. São os que não podem faltar.</p>
+      <div id="top">
+        <div class="top-item"><div class="top-row"><span>Ração Premium 15kg</span><span class="top-pct">92%</span></div><div class="track"><div class="fill" style="--w:.92"></div></div></div>
+        <div class="top-item"><div class="top-row"><span>Areia Sanitária 10kg</span><span class="top-pct">74%</span></div><div class="track"><div class="fill" style="--w:.74"></div></div></div>
+        <div class="top-item"><div class="top-row"><span>Shampoo Pet 500ml</span><span class="top-pct">61%</span></div><div class="track"><div class="fill" style="--w:.61"></div></div></div>
+        <div class="top-item"><div class="top-row"><span>Brinquedo Mordedor</span><span class="top-pct">48%</span></div><div class="track"><div class="fill" style="--w:.48"></div></div></div>
+        <div class="top-item"><div class="top-row"><span>Coleira Ajustável</span><span class="top-pct">39%</span></div><div class="track"><div class="fill" style="--w:.39"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-reveal>
+    <h2>Alertas de estoque</h2>
+    <p class="panel-sub">Quantos dias o estoque atual dura no ritmo de venda de hoje. Reponha os críticos antes de faltar na prateleira.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th scope="col">Produto</th><th scope="col">Estoque</th><th scope="col">Venda por dia</th><th scope="col">Acaba em</th><th scope="col">Situação</th></tr></thead>
+        <tbody id="alertas">
+          <tr><td data-label="Produto"><span class="prod">Ração Premium 15kg</span></td><td data-label="Estoque">18 un.</td><td data-label="Venda por dia">9 un.</td><td data-label="Acaba em">2 dias</td><td data-label="Situação"><span class="chip chip-crit">Crítico</span></td></tr>
+          <tr><td data-label="Produto"><span class="prod">Areia Sanitária 10kg</span></td><td data-label="Estoque">42 un.</td><td data-label="Venda por dia">11 un.</td><td data-label="Acaba em">4 dias</td><td data-label="Situação"><span class="chip chip-crit">Crítico</span></td></tr>
+          <tr><td data-label="Produto"><span class="prod">Shampoo Pet 500ml</span></td><td data-label="Estoque">67 un.</td><td data-label="Venda por dia">8 un.</td><td data-label="Acaba em">8 dias</td><td data-label="Situação"><span class="chip chip-warn">Atenção</span></td></tr>
+          <tr><td data-label="Produto"><span class="prod">Coleira Ajustável</span></td><td data-label="Estoque">120 un.</td><td data-label="Venda por dia">6 un.</td><td data-label="Acaba em">20 dias</td><td data-label="Situação"><span class="chip chip-warn">Atenção</span></td></tr>
+          <tr><td data-label="Produto"><span class="prod">Petisco Natural 300g</span></td><td data-label="Estoque">340 un.</td><td data-label="Venda por dia">7 un.</td><td data-label="Acaba em">48 dias</td><td data-label="Situação"><span class="chip chip-ok">Saudável</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-even">
+    <div class="panel" data-reveal>
+      <h2>Clientes comprando menos</h2>
+      <p class="panel-sub">Quem reduziu os pedidos nos últimos 60 dias. Vale uma mensagem antes de perder o cliente.</p>
+      <div id="clientes">
+        <div class="cliente"><div><span class="cliente-name">Pet Shop Amigo Fiel</span><span class="cliente-detail">Último pedido há 21 dias</span></div><span class="chip chip-down">−46% nos pedidos</span></div>
+        <div class="cliente"><div><span class="cliente-name">Agro &amp; Cia Bauru</span><span class="cliente-detail">Último pedido há 14 dias</span></div><span class="chip chip-down">−33% nos pedidos</span></div>
+        <div class="cliente"><div><span class="cliente-name">Casa do Criador</span><span class="cliente-detail">Pedidos menores há 2 meses</span></div><span class="chip chip-down">−27% nos pedidos</span></div>
+        <div class="cliente"><div><span class="cliente-name">Mundo Animal Piratininga</span><span class="cliente-detail">Último pedido há 9 dias</span></div><span class="chip chip-down">−18% nos pedidos</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-reveal>
+      <h2>Meta do mês</h2>
+      <p class="panel-sub" id="metaSub">Faltam 9 dias para fechar o mês.</p>
+      <div class="meta-num">
+        <span class="meta-pct" id="metaPct">84%</span>
+        <span class="meta-values num" id="metaValores">R$ 184.320 de R$ 220.000</span>
+      </div>
+      <div class="meta-track" role="img" aria-label="Progresso da meta: 84% alcançado."><div class="meta-fill" id="metaFill" style="--w:.84"></div></div>
+      <div class="meta-foot num"><span id="metaFalta">Faltam R$ 35.680</span><span id="metaRitmo">R$ 3.964 por dia para bater a meta</span></div>
     </div>
   </section>
 </main>
 
-<footer><b id="footNome"></b> · <span id="footCidade"></span><br>Modelo demonstrativo com dados fictícios — personalize com os dados da sua empresa.</footer>
+<footer>
+  <div class="footer-inner">
+    <span><strong id="footNome">Distribuidora Exemplo</strong>, <span id="footCidade">Bauru/SP</span></span>
+    <span>Modelo demonstrativo com dados fictícios. Personalize com os dados da sua empresa.</span>
+  </div>
+</footer>
 
 <script>
 /* =====================================================================
    CONFIG — PERSONALIZE AQUI (único bloco que precisa editar por cliente)
    Troque empresa, cidade e os números pelos dados reais do cliente.
+   Ao trocar os valores, atualize também o conteúdo estático do HTML
+   (ele é o que aparece se o JavaScript estiver desligado).
    - kpis:    valor = número puro; formato "moeda" mostra R$, "numero" só o número
+              tipo "up" (melhora) ou "down" (piora) define a forma do chip
    - meses:   vendas em R$ mil (ex.: 184 = R$ 184 mil)
    - top:     percentual de participação nas vendas (0–100)
    - alertas: status "crit" (crítico), "warn" (atenção) ou "ok" (saudável)
@@ -151,10 +375,10 @@ const CONFIG = {
   empresa: "Distribuidora Exemplo",
   cidade: "Bauru/SP",
   kpis: [
-    { ic: "💰", titulo: "Vendas do mês",   valor: 184320, formato: "moeda",  delta: "▲ +12,4% vs. mês anterior", tipo: "up" },
-    { ic: "🧾", titulo: "Pedidos hoje",    valor: 87,     formato: "numero", delta: "▲ +9 vs. ontem",            tipo: "up" },
-    { ic: "📦", titulo: "Estoque parado",  valor: 23450,  formato: "moeda",  delta: "▼ −18% em 30 dias",         tipo: "up" },
-    { ic: "🤝", titulo: "Clientes ativos", valor: 386,    formato: "numero", delta: "▲ +23 novos clientes",      tipo: "up" }
+    { titulo: "Vendas do mês",   valor: 184320, formato: "moeda",  delta: "+12,4% vs. mês anterior", tipo: "up" },
+    { titulo: "Pedidos hoje",    valor: 87,     formato: "numero", delta: "+9 vs. ontem",            tipo: "up" },
+    { titulo: "Estoque parado",  valor: 23450,  formato: "moeda",  delta: "−18% em 30 dias",         tipo: "up" },
+    { titulo: "Clientes ativos", valor: 386,    formato: "numero", delta: "+23 novos clientes",      tipo: "up" }
   ],
   meses: [
     { mes: "Jul", vendas: 118 }, { mes: "Ago", vendas: 126 }, { mes: "Set", vendas: 121 },
@@ -175,10 +399,10 @@ const CONFIG = {
     { produto: "Petisco Natural 300g", estoque: 340, vendaDia: 7,  dias: 48, status: "ok" }
   ],
   clientes: [
-    { nome: "Pet Shop Amigo Fiel",  detalhe: "Último pedido há 21 dias", queda: 46 },
-    { nome: "Agro & Cia Bauru",     detalhe: "Último pedido há 14 dias", queda: 33 },
-    { nome: "Casa do Criador",      detalhe: "Pedidos menores há 2 meses", queda: 27 },
-    { nome: "Mundo Animal Piratininga", detalhe: "Último pedido há 9 dias", queda: 18 }
+    { nome: "Pet Shop Amigo Fiel",      detalhe: "Último pedido há 21 dias",    queda: 46 },
+    { nome: "Agro & Cia Bauru",         detalhe: "Último pedido há 14 dias",    queda: 33 },
+    { nome: "Casa do Criador",          detalhe: "Pedidos menores há 2 meses",  queda: 27 },
+    { nome: "Mundo Animal Piratininga", detalhe: "Último pedido há 9 dias",     queda: 18 }
   ],
   meta: { atual: 184320, alvo: 220000, diasRestantes: 9 }
 };
@@ -186,81 +410,99 @@ const CONFIG = {
 
 const fmtMoeda = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const fmtNum = v => Math.round(v).toLocaleString("pt-BR");
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.title = CONFIG.empresa + " — Dashboard de Vendas e Estoque";
-document.getElementById("logo").innerHTML = CONFIG.empresa.split(" ")[0] + '<span class="grad">.</span>';
-document.getElementById("titulo").innerHTML = 'Sua empresa em <span class="grad">números claros</span>, todo dia.';
-document.getElementById("data").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+document.title = CONFIG.empresa + ": dashboard de vendas e estoque";
+document.getElementById("brandName").textContent = CONFIG.empresa;
+document.getElementById("brandPlace").textContent = CONFIG.cidade;
 document.getElementById("footNome").textContent = CONFIG.empresa;
 document.getElementById("footCidade").textContent = CONFIG.cidade;
 
-/* KPIs com contador animado */
+/* Indicadores */
 document.getElementById("kpis").innerHTML = CONFIG.kpis.map(k =>
-  `<div class="card kpi reveal"><div class="ic">${k.ic}</div><small>${k.titulo}</small>` +
-  `<b class="count" data-n="${k.valor}" data-f="${k.formato}">0</b>` +
-  `<span class="chip ${k.tipo}">${k.delta}</span></div>`).join("");
+  `<div class="kpi"><span class="kpi-label">${k.titulo}</span>` +
+  `<span class="kpi-value num count" data-n="${k.valor}" data-f="${k.formato}">${k.formato === "moeda" ? fmtMoeda(k.valor) : fmtNum(k.valor)}</span>` +
+  `<span class="chip chip-${k.tipo}">${k.delta}</span></div>`).join("");
 
-/* Gráfico de barras animado */
+/* Gráfico de barras: altura final via --h, entrada via scaleY */
 const maxMes = Math.max(...CONFIG.meses.map(m => m.vendas));
 document.getElementById("grafico").innerHTML = CONFIG.meses.map(m =>
-  `<div class="bar-col"><div class="bar-val">${m.vendas}</div>` +
-  `<div class="bar" data-h="${Math.round(m.vendas / maxMes * 100)}" title="${m.mes}: R$ ${m.vendas} mil"></div>` +
-  `<span>${m.mes}</span></div>`).join("");
+  `<div class="bar-col"><span class="bar-val">${m.vendas}</span>` +
+  `<div class="bar" style="--h:${Math.round(m.vendas / maxMes * 100)}" title="${m.mes}: R$ ${m.vendas} mil"></div>` +
+  `<span class="bar-month">${m.mes}</span></div>`).join("");
 
-/* Top produtos */
+/* Produtos que mais vendem: progresso via scaleX */
 document.getElementById("top").innerHTML = CONFIG.top.map(t =>
-  `<div class="top-item"><div class="row"><span>${t.produto}</span><b>${t.pct}%</b></div>` +
-  `<div class="track"><div class="fill" data-w="${t.pct}"></div></div></div>`).join("");
+  `<div class="top-item"><div class="top-row"><span>${t.produto}</span><span class="top-pct">${t.pct}%</span></div>` +
+  `<div class="track"><div class="fill" style="--w:${t.pct / 100}"></div></div></div>`).join("");
 
-/* Alertas de estoque */
-const rotulo = { crit: "🔴 Crítico", warn: "🟡 Atenção", ok: "🟢 Saudável" };
+/* Alertas de estoque: chip com forma e texto */
+const rotulo = { crit: "Crítico", warn: "Atenção", ok: "Saudável" };
 document.getElementById("alertas").innerHTML = CONFIG.alertas.map(a =>
-  `<tr><td><b>${a.produto}</b></td><td>${fmtNum(a.estoque)} un.</td><td>${a.vendaDia} un.</td>` +
-  `<td>${a.dias} dias</td><td><span class="badge ${a.status}">${rotulo[a.status]}</span></td></tr>`).join("");
+  `<tr><td data-label="Produto"><span class="prod">${a.produto}</span></td>` +
+  `<td data-label="Estoque">${fmtNum(a.estoque)} un.</td>` +
+  `<td data-label="Venda por dia">${a.vendaDia} un.</td>` +
+  `<td data-label="Acaba em">${a.dias} dias</td>` +
+  `<td data-label="Situação"><span class="chip chip-${a.status}">${rotulo[a.status]}</span></td></tr>`).join("");
 
 /* Clientes comprando menos */
 document.getElementById("clientes").innerHTML = CONFIG.clientes.map(c =>
-  `<div class="cliente"><div><b>${c.nome}</b><span>${c.detalhe}</span></div>` +
-  `<span class="chip down">▼ −${c.queda}%</span></div>`).join("");
+  `<div class="cliente"><div><span class="cliente-name">${c.nome}</span>` +
+  `<span class="cliente-detail">${c.detalhe}</span></div>` +
+  `<span class="chip chip-down">−${c.queda}% nos pedidos</span></div>`).join("");
 
 /* Meta do mês */
 const pctMeta = Math.min(100, Math.round(CONFIG.meta.atual / CONFIG.meta.alvo * 100));
 const falta = Math.max(0, CONFIG.meta.alvo - CONFIG.meta.atual);
 document.getElementById("metaSub").textContent = "Faltam " + CONFIG.meta.diasRestantes + " dias para fechar o mês.";
+document.getElementById("metaPct").textContent = pctMeta + "%";
 document.getElementById("metaValores").textContent = fmtMoeda(CONFIG.meta.atual) + " de " + fmtMoeda(CONFIG.meta.alvo);
-document.getElementById("metaFalta").textContent = falta > 0 ? "Faltam " + fmtMoeda(falta) : "Meta batida! 🎉";
+document.getElementById("metaFill").style.setProperty("--w", pctMeta / 100);
+document.getElementById("metaFalta").textContent = falta > 0 ? "Faltam " + fmtMoeda(falta) : "Meta batida";
 document.getElementById("metaRitmo").textContent = falta > 0 && CONFIG.meta.diasRestantes > 0
-  ? fmtMoeda(falta / CONFIG.meta.diasRestantes) + "/dia para bater" : "";
+  ? fmtMoeda(falta / CONFIG.meta.diasRestantes) + " por dia para bater a meta" : "";
 
-/* Animações ao entrar na tela */
+/* Contadores: partem do valor final já presente no HTML */
 const animarContador = el => {
+  if (semMovimento) return;
   const n = +el.dataset.n, moeda = el.dataset.f === "moeda", t0 = performance.now();
   const tick = t => {
-    const p = Math.min((t - t0) / 1600, 1), v = n * (1 - Math.pow(1 - p, 3));
+    const p = Math.min((t - t0) / 1100, 1), v = n * (1 - Math.pow(1 - p, 3));
     el.textContent = moeda ? fmtMoeda(v) : fmtNum(v);
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 };
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  io.unobserve(e.target);
-  e.target.classList.add("in");
-  e.target.querySelectorAll(".count").forEach(animarContador);
-  e.target.querySelectorAll(".bar").forEach(b => b.style.height = b.dataset.h + "%");
-  e.target.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
-  if (e.target.querySelector("#metaFill")) {
-    document.getElementById("metaFill").style.width = pctMeta + "%";
-    const el = document.getElementById("metaPct"), t0 = performance.now();
-    const tick = t => {
-      const p = Math.min((t - t0) / 1500, 1);
-      el.textContent = Math.round(pctMeta * (1 - Math.pow(1 - p, 3))) + "%";
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-}), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+const revelar = el => {
+  el.classList.add("in");
+  el.querySelectorAll(".count").forEach(animarContador);
+};
+if (semMovimento || !("IntersectionObserver" in window)) {
+  document.querySelectorAll("[data-reveal]").forEach(revelar);
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    revelar(e.target);
+  }), { threshold: .12 });
+  document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+  /* Rede de segurança: nada fica escondido se o observer falhar */
+  setTimeout(() => document.querySelectorAll("[data-reveal]:not(.in)").forEach(revelar), 2500);
+}
+
+/* Botão de atualização: registra o horário e reexecuta os contadores */
+const marcarAtualizado = () => {
+  const agora = new Date();
+  document.getElementById("updated").textContent =
+    "Atualizado às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+    ", " + agora.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+};
+marcarAtualizado();
+document.getElementById("refreshBtn").addEventListener("click", () => {
+  marcarAtualizado();
+  document.querySelectorAll(".count").forEach(animarContador);
+});
 </script>
 </body>
 </html>
