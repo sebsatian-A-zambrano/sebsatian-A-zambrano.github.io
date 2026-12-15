@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente de IA no WhatsApp — como funciona, passo a passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cor1:#7c3aed;--cor2:#ec4899;--cor3:#f59e0b;--verde:#25d366;--bg:#0f0a1e;--card:#1b1233;--txt:#f5f0ff;--mut:#b8a9d9}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif}
+.grad{background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;backdrop-filter:blur(14px);background:rgba(15,10,30,.65);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700}
+nav a{color:var(--txt);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--cor2)}
+.hero{padding:150px 5vw 40px;text-align:center;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 9s ease-in-out infinite;pointer-events:none}
+.b1{width:440px;height:440px;background:var(--cor1);top:-140px;left:-120px}
+.b2{width:380px;height:380px;background:var(--cor2);top:60px;right:-120px;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
+.badge{display:inline-block;padding:8px 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;background:rgba(255,255,255,.06);position:relative;z-index:2}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;max-width:860px;margin:0 auto;position:relative;z-index:2}
+.hero p{color:var(--mut);font-size:clamp(1rem,2.3vw,1.25rem);max-width:660px;margin:22px auto 0;position:relative;z-index:2}
+.hint{margin-top:26px;font-size:.95rem;color:var(--cor3);font-weight:600;position:relative;z-index:2}
+.fluxo{max-width:760px;margin:30px auto 0;padding:20px 5vw 10px;position:relative}
+.linha{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(180deg,var(--verde),var(--cor1),var(--cor2),var(--cor3));border-radius:3px;opacity:.55}
+.linha::after{content:'';position:absolute;left:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(236,72,153,.8);transform:translateX(-50%);animation:pulso 5.5s linear infinite}
+@keyframes pulso{0%{top:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{top:calc(100% - 13px);opacity:0}}
+.passo{position:relative;width:calc(50% - 44px);margin:0 0 34px;opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.passo.vis{opacity:1;transform:none}
+.passo.esq{margin-right:auto}
+.passo.dir{margin-left:auto}
+.ponto{position:absolute;top:30px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--cor2);z-index:2}
+.esq .ponto{right:-54px}.dir .ponto{left:-54px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px 22px 18px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left;width:100%;color:var(--txt);font-family:inherit}
+.card:hover{transform:translateY(-4px);border-color:rgba(236,72,153,.55);box-shadow:0 18px 44px rgba(124,58,237,.35)}
+.num{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cor3);margin-bottom:10px}
+.ico{font-size:1.7rem;display:block;margin-bottom:8px}
+.card h3{font-size:1.35rem;margin-bottom:8px}
+.card .resumo{color:var(--mut);font-size:.98rem;line-height:1.55}
+.detalhe{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.passo.aberto .detalhe{max-height:520px}
+.detalhe-in{padding-top:16px;border-top:1px dashed rgba(255,255,255,.16);margin-top:16px}
+.detalhe p{font-size:.95rem;line-height:1.6;color:#e7ddff;margin-bottom:12px}
+.custom{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.55}
+.custom b{color:var(--verde)}
+.abrir{margin-top:14px;font-size:.85rem;font-weight:700;color:var(--cor2)}
+.passo.aberto .abrir .mais{display:none}
+.passo:not(.aberto) .abrir .menos{display:none}
+.exemplo{max-width:760px;margin:26px auto 0;padding:0 5vw}
+.exemplo .caixa{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(236,72,153,.18));border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:34px 30px;text-align:center}
+.exemplo h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:14px}
+.exemplo p{color:var(--mut);line-height:1.65;max-width:560px;margin:0 auto}
+.chat{max-width:430px;margin:26px auto 0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 16px;border-radius:16px;font-size:.95rem;line-height:1.5;max-width:86%}
+.msg.cliente{background:#2a1d4d;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.agente{background:#075e54;align-self:flex-end;border-bottom-right-radius:4px}
+.msg small{display:block;opacity:.65;font-size:.72rem;margin-top:5px;text-align:right}
+.cta{max-width:760px;margin:0 auto;padding:56px 5vw 90px;text-align:center}
+.cta h2{font-size:clamp(1.8rem,4.5vw,2.7rem);margin-bottom:16px}
+.cta p{color:var(--mut);line-height:1.65;max-width:580px;margin:0 auto 30px}
+.btn{display:inline-block;padding:15px 32px;border-radius:999px;background:linear-gradient(90deg,var(--cor1),var(--cor2));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(236,72,153,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(236,72,153,.55)}
+footer{padding:28px 5vw;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:var(--mut);font-size:.9rem}
+@media(max-width:700px){
+ .linha{left:22px}
+ .passo{width:calc(100% - 56px);margin-left:56px!important}
+ .ponto{left:-44px!important;right:auto!important}
+ .hero{padding-top:120px}
+}
+</style>
+</head>
+<body>
+<nav><span class="logo">Sebastian <span class="grad">Zambrano</span></span><a href="index.html">← Todos os modelos</a></nav>
+
+<header class="hero">
+ <div class="blob b1"></div><div class="blob b2"></div>
+ <span class="badge">Agente de IA no WhatsApp · n8n</span>
+ <h1>Seu negócio atendendo <span class="grad">24 horas</span>, sem perder cliente</h1>
+ <p>Este é o fluxo real que eu monto para a sua empresa. Cada etapa abaixo é uma peça do sistema — clique em cada uma para ver o que ela faz e o que dá para personalizar com a cara do seu negócio.</p>
+ <p class="hint">👇 Siga o caminho da mensagem, passo a passo</p>
+</header>
+
+<main class="fluxo" id="fluxo">
+ <div class="linha"></div>
+</main>
+
+<section class="exemplo">
+ <div class="caixa">
+  <h2>Na prática, é assim</h2>
+  <p>Um cliente chama fora do horário. Em segundos, o agente responde com os dados da sua empresa e já deixa o agendamento registrado para você.</p>
+  <div class="chat">
+   <div class="msg cliente">Oi! Vocês têm horário amanhã de manhã? Quanto custa?<small>21:47</small></div>
+   <div class="msg agente">Oi! 😊 Temos sim: amanhã às 9h ou 10h30. O serviço custa R$ 80 e leva uns 40 minutos. Qual horário fica melhor para você?<small>21:47 ✓✓</small></div>
+   <div class="msg cliente">Pode ser 9h!<small>21:48</small></div>
+   <div class="msg agente">Perfeito, agendado para amanhã às 9h ✅ Te mando um lembrete antes. Até lá!<small>21:48 ✓✓</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <h2>Tenho este modelo <span class="grad">já pronto</span></h2>
+ <p>Ele só precisa dos dados da sua empresa: serviços, preços, horários e o seu jeito de falar com o cliente. O que você gostaria de mudar para ter mais a cara da sua empresa?</p>
+ <a class="btn" href="index.html">Ver os outros modelos</a>
+</section>
+
+<footer>Modelo demonstrativo — fluxo n8n + IA · Sebastian Zambrano</footer>
+
+<script>
+const PASSOS=[
+ {ico:'💬',titulo:'O cliente manda mensagem',resumo:'Tudo começa no WhatsApp que o seu cliente já usa — sem baixar aplicativo, sem cadastro.',
+  detalhe:'O cliente chama no número da sua loja, a qualquer hora: noite, fim de semana, feriado. A mensagem entra no sistema na mesma hora, mesmo com a loja fechada.',
+  custom:'O número pode ser o WhatsApp atual da sua empresa ou um número dedicado só para o agente.'},
+ {ico:'⚡',titulo:'O n8n recebe na hora',resumo:'Um "porteiro digital" (webhook) captura a mensagem e dispara o fluxo automaticamente.',
+  detalhe:'Uso o n8n, uma ferramenta profissional de automação. Assim que a mensagem chega, o fluxo acorda sozinho — ninguém precisa estar olhando o celular.',
+  custom:'Dá para ligar o mesmo fluxo a outros canais depois: Instagram, site ou e-mail.'},
+ {ico:'🏪',titulo:'Configuração do seu negócio',resumo:'Aqui mora a identidade da sua empresa: serviços, preços, horários, endereço e tom de voz.',
+  detalhe:'Esta é a peça que personalizamos juntos. O agente só responde com base nestas informações — ele não inventa preço nem promete o que a sua empresa não faz.',
+  custom:'Nome, serviços, preços, horários, formas de pagamento, promoções e até o jeito de falar: formal, descontraído, com emojis ou sem.'},
+ {ico:'🤖',titulo:'A inteligência artificial pensa',resumo:'A IA lê a pergunta, entende o que o cliente quer e monta a resposta usando os dados da sua empresa.',
+  detalhe:'A IA entende linguagem natural: "tem horário amanhã?", "quanto custa?", "vocês entregam?" — e responde como uma pessoa da sua equipe responderia, em segundos.',
+  custom:'Podemos ajustar o nível de autonomia: responder tudo sozinho ou chamar você nos assuntos delicados.'},
+ {ico:'📅',titulo:'É um agendamento?',resumo:'O fluxo percebe quando o cliente quer marcar horário e trata isso como prioridade.',
+  detalhe:'Se a conversa é só uma dúvida, o agente responde e pronto. Se o cliente quer agendar, o fluxo segue o caminho de registro para nada ficar perdido na conversa.',
+  custom:'Vale para agendamento, pedido, orçamento ou qualquer ação importante do seu negócio.'},
+ {ico:'🗂️',titulo:'Registro automático',resumo:'O agendamento fica salvo e você é avisado — nada depende de anotar no papel.',
+  detalhe:'Cada agendamento ou pedido é registrado em planilha ou agenda, com nome, telefone, serviço e horário. Você recebe o aviso e só precisa atender o cliente.',
+  custom:'Planilha Google, agenda, sistema que você já usa — e lembrete automático para o cliente não faltar.'},
+ {ico:'✅',titulo:'Resposta no WhatsApp do cliente',resumo:'A resposta volta pelo mesmo WhatsApp, em segundos, como se fosse a sua equipe.',
+  detalhe:'Para o cliente, a experiência é simples: chamou, foi atendido, resolveu. Atendimento rápido é o que faz ele comprar de você e não do concorrente.',
+  custom:'Mensagem de boas-vindas, assinatura da loja e até catálogo com fotos dos produtos.'},
+ {ico:'🛟',titulo:'Se algo falhar, ninguém fica sem resposta',resumo:'Existe um plano B: mensagem de segurança e aviso para você assumir a conversa.',
+  detalhe:'Se a IA ou a conexão falhar, o cliente recebe uma mensagem educada dizendo que já retornamos, e você é avisado para continuar o atendimento manualmente.',
+  custom:'Você define a mensagem de segurança e quando quer ser chamado para assumir.'}
+];
+const fluxo=document.getElementById('fluxo');
+PASSOS.forEach((p,i)=>{
+ const d=document.createElement('div');
+ d.className='passo '+(i%2?'dir':'esq');
+ d.innerHTML=`<span class="ponto"></span><button class="card" type="button">
+  <span class="num">Passo ${i+1} de ${PASSOS.length}</span>
+  <span class="ico">${p.ico}</span>
+  <h3>${p.titulo}</h3>
+  <p class="resumo">${p.resumo}</p>
+  <div class="detalhe"><div class="detalhe-in"><p>${p.detalhe}</p>
+  <div class="custom"><b>Personalizável:</b> ${p.custom}</div></div></div>
+  <div class="abrir"><span class="mais">Clique para ver como funciona +</span><span class="menos">Fechar −</span></div>
+ </button>`;
+ d.querySelector('.card').addEventListener('click',()=>d.classList.toggle('aberto'));
+ fluxo.appendChild(d);
+});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.18});
+document.querySelectorAll('.passo').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
