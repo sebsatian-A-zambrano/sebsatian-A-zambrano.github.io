@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Estética Premium — Bauru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cor1:#7c3aed;--cor2:#ec4899;--cor3:#f59e0b;--bg:#0f0a1e;--card:#1b1233;--txt:#f5f0ff;--mut:#b8a9d9}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif}
+.grad{background:linear-gradient(90deg,var(--cor1),var(--cor2),var(--cor3));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;backdrop-filter:blur(14px);background:rgba(15,10,30,.65);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700}
+nav a{color:var(--txt);text-decoration:none;margin-left:24px;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--cor2)}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;background:linear-gradient(90deg,var(--cor1),var(--cor2));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(236,72,153,.4);transition:transform .25s,box-shadow .25s;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(236,72,153,.55)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5vw 80px;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 9s ease-in-out infinite}
+.b1{width:480px;height:480px;background:var(--cor1);top:-120px;left:-120px}
+.b2{width:420px;height:420px;background:var(--cor2);bottom:-100px;right:-100px;animation-delay:-3s}
+.b3{width:300px;height:300px;background:var(--cor3);top:40%;left:55%;animation-delay:-6s;opacity:.35}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;max-width:900px;position:relative;z-index:2}
+.hero p{color:var(--mut);font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:640px;margin:24px 0 36px;position:relative;z-index:2}
+.badge{position:relative;z-index:2;padding:8px 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;background:rgba(255,255,255,.06)}
+.stats{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;margin-top:64px;position:relative;z-index:2}
+.stat b{font-size:2.4rem;display:block}
+.stat span{color:var(--mut);font-size:.9rem}
+section{padding:100px 5vw;max-width:1200px;margin:auto}
+.sec-t{text-align:center;margin-bottom:56px}
+.sec-t h2{font-size:clamp(2rem,5vw,3rem)}
+.sec-t p{color:var(--mut);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.card{background:linear-gradient(160deg,var(--card),#140d2a);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:34px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-10px);border-color:var(--cor2);box-shadow:0 24px 50px rgba(124,58,237,.35)}
+.card .ic{font-size:2.4rem;margin-bottom:18px}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.card p{color:var(--mut);line-height:1.6}
+.card .preco{margin-top:20px;font-weight:800;font-size:1.25rem}
+.depo{background:var(--card);border-radius:22px;padding:32px;border:1px solid rgba(255,255,255,.09)}
+.depo .stars{color:var(--cor3);letter-spacing:3px;margin-bottom:14px}
+.depo p{color:var(--mut);line-height:1.7;font-style:italic}
+.depo b{display:block;margin-top:18px;font-style:normal}
+.plano{text-align:center;position:relative}
+.plano.pop{border:2px solid var(--cor2);transform:scale(1.04)}
+.plano.pop:hover{transform:scale(1.04) translateY(-10px)}
+.tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--cor1),var(--cor2));padding:6px 18px;border-radius:999px;font-size:.8rem;font-weight:700}
+.plano ul{list-style:none;color:var(--mut);line-height:2.1;margin:22px 0 30px;text-align:left}
+.plano ul li::before{content:"✓ ";color:var(--cor2);font-weight:800}
+.faq-item{border:1px solid rgba(255,255,255,.12);border-radius:16px;margin-bottom:14px;overflow:hidden;background:var(--card)}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--txt);font-size:1.05rem;font-weight:600;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;font-family:inherit}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--mut);line-height:1.7}
+.faq-a div{padding:0 26px 24px}
+.cta-final{text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(236,72,153,.25));border-radius:32px;padding:70px 6vw;border:1px solid rgba(255,255,255,.14)}
+footer{text-align:center;padding:44px 5vw;color:var(--mut);border-top:1px solid rgba(255,255,255,.08);font-size:.92rem}
+.wa{position:fixed;bottom:26px;right:26px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.9rem;text-decoration:none;box-shadow:0 12px 32px rgba(37,211,102,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav .links{display:none}.stats{gap:28px}}
+</style>
+</head>
+<body>
+<nav><div class="logo" id="logo">Lumina<span class="grad">.</span></div>
+<div class="links"><a href="#servicos">Serviços</a><a href="#depoimentos">Depoimentos</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></div>
+<a class="btn" style="padding:10px 22px" id="navCta" href="#">Agendar</a></nav>
+
+<header class="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="badge">✨ Clínica estética premium em Bauru</div>
+<h1>Sua melhor versão começa com <span class="grad">um cuidado de verdade</span></h1>
+<p>Tratamentos faciais e corporais com tecnologia de ponta, avaliação gratuita e resultados que você vê no espelho — e todo mundo nota.</p>
+<a class="btn" id="heroCta" href="#">Quero minha avaliação gratuita →</a>
+<div class="stats">
+<div class="stat"><b><span class="count" data-n="4800">0</span>+</b><span>clientes atendidas</span></div>
+<div class="stat"><b><span class="count" data-n="98">0</span>%</b><span>de satisfação</span></div>
+<div class="stat"><b><span class="count" data-n="12">0</span></b><span>anos de experiência</span></div>
+<div class="stat"><b>4.9★</b><span>avaliação no Google</span></div>
+</div>
+</header>
+
+<section id="servicos"><div class="sec-t reveal"><h2>Serviços que <span class="grad">transformam</span></h2><p>Protocolos personalizados para o seu tipo de pele e o seu objetivo.</p></div>
+<div class="grid" id="servGrid"></div></section>
+
+<section id="depoimentos"><div class="sec-t reveal"><h2>Quem viveu, <span class="grad">recomenda</span></h2></div>
+<div class="grid">
+<div class="depo reveal"><div class="stars">★★★★★</div><p>"Minha pele mudou completamente em 3 sessões. O atendimento é impecável do agendamento ao pós-tratamento."</p><b>Mariana S. — Bauru</b></div>
+<div class="depo reveal"><div class="stars">★★★★★</div><p>"Agendei pelo WhatsApp à noite e no dia seguinte já estava sendo atendida. Resultado incrível, sem dor."</p><b>Juliana R. — Agudos</b></div>
+<div class="depo reveal"><div class="stars">★★★★★</div><p>"Já tentei várias clínicas. Aqui foi a primeira que montou um plano pensado só para mim. Não troco por nada."</p><b>Fernanda L. — Piratininga</b></div>
+</div></section>
+
+<section id="planos"><div class="sec-t reveal"><h2>Planos para <span class="grad">cada momento</span></h2><p>Sem taxa escondida. Parcele em até 6x no cartão.</p></div>
+<div class="grid">
+<div class="card plano reveal"><h3>Essencial</h3><div class="preco">R$ 149<span style="font-size:.9rem;color:var(--mut)">/sessão</span></div><ul><li>Limpeza de pele profunda</li><li>Avaliação gratuita</li><li>Home care personalizado</li></ul><a class="btn wa-link" href="#">Começar agora</a></div>
+<div class="card plano pop reveal"><div class="tag">MAIS PROCURADO</div><h3>Premium</h3><div class="preco">R$ 349<span style="font-size:.9rem;color:var(--mut)">/sessão</span></div><ul><li>Tudo do Essencial</li><li>Peeling + LED terapia</li><li>Massagem relaxante</li><li>Retorno em 15 dias</li></ul><a class="btn wa-link" href="#">Quero o Premium</a></div>
+<div class="card plano reveal"><h3>Transformação</h3><div class="preco">R$ 899<span style="font-size:.9rem;color:var(--mut)">/mês</span></div><ul><li>Protocolo completo 90 dias</li><li>Sessões ilimitadas*</li><li>Acompanhamento semanal</li><li>Prioridade de agenda</li></ul><a class="btn wa-link" href="#">Falar com especialista</a></div>
+</div></section>
+
+<section id="faq"><div class="sec-t reveal"><h2>Dúvidas <span class="grad">frequentes</span></h2></div><div id="faqList"></div></section>
+
+<section><div class="cta-final reveal"><h2 style="font-size:clamp(1.9rem,5vw,2.8rem)">Pronta para se olhar no espelho<br>e <span class="grad">amar o que vê?</span></h2>
+<p style="color:var(--mut);margin:18px 0 32px">Avaliação gratuita, sem compromisso. Resposta em minutos no WhatsApp.</p>
+<a class="btn wa-link" href="#" style="font-size:1.1rem;padding:17px 38px">Agendar minha avaliação →</a></div></section>
+
+<footer><b id="footNome">Lumina Estética Premium</b> · Av. Nações Unidas, 16-16 — Bauru/SP · Seg a Sáb, 8h às 19h<br>Modelo demonstrativo — personalize com os dados da sua empresa.</footer>
+<a class="wa wa-link" href="#" aria-label="WhatsApp">💬</a>
+
+<script>
+/* ===== CONFIG — personalize por cliente ===== */
+const CONFIG={nome:"Lumina Estética Premium",whatsapp:"5514999999999",
+mensagem:"Olá! Quero agendar minha avaliação gratuita 😊",
+servicos:[
+{ic:"🌸",t:"Limpeza de Pele Profunda",d:"Remoção de impurezas, hidratação intensa e viço imediato para todos os tipos de pele.",p:"a partir de R$ 149"},
+{ic:"✨",t:"Peeling Renovador",d:"Clareia manchas, suaviza linhas e devolve o brilho natural com tecnologia segura.",p:"a partir de R$ 249"},
+{ic:"💆‍♀️",t:"Massagem Modeladora",d:"Redução de medidas e drenagem linfática com protocolo exclusivo da clínica.",p:"a partir de R$ 179"},
+{ic:"🔬",t:"Microagulhamento",d:"Estimula colágeno, trata cicatrizes de acne e rejuvenesce a pele de dentro para fora.",p:"a partir de R$ 399"},
+{ic:"💎",t:"Harmonização Facial",d:"Realce natural dos traços com avaliação individual e resultado elegante, sem exageros.",p:"avaliação gratuita"},
+{ic:"🌿",t:"Day Spa Completo",d:"Um dia inteiro de cuidado: banho, massagem, facial e relaxamento profundo.",p:"a partir de R$ 499"}],
+faq:[
+["A avaliação é realmente gratuita?","Sim! Avaliamos sua pele, ouvimos seu objetivo e montamos o plano ideal — sem compromisso e sem pressão para fechar."],
+["Preciso agendar com antecedência?","Recomendamos, mas sempre guardamos horários para encaixe no mesmo dia. Chame no WhatsApp e confirmamos em minutos."],
+["Quais formas de pagamento vocês aceitam?","Pix, cartão de crédito em até 6x e dinheiro. Planos mensais com desconto no Pix recorrente."],
+["Os tratamentos doem?","Trabalhamos com técnicas e anestésicos tópicos que tornam o procedimento confortável. Você relaxa, a gente cuida."]]};
+/* ===== fim CONFIG ===== */
+const wa=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensagem)}`;
+document.querySelectorAll('.wa-link,#navCta,#heroCta').forEach(a=>a.href=wa);
+document.getElementById('servGrid').innerHTML=CONFIG.servicos.map(s=>
+`<div class="card reveal"><div class="ic">${s.ic}</div><h3>${s.t}</h3><p>${s.d}</p><div class="preco grad">${s.p}</div></div>`).join('');
+document.getElementById('faqList').innerHTML=CONFIG.faq.map(([q,a])=>
+`<div class="faq-item reveal"><button class="faq-q">${q}<span>+</span></button><div class="faq-a"><div>${a}</div></div></div>`).join('');
+document.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,open=a.style.maxHeight&&a.style.maxHeight!=='0px';
+document.querySelectorAll('.faq-a').forEach(x=>x.style.maxHeight='0px');
+document.querySelectorAll('.faq-q span').forEach(x=>x.textContent='+');
+if(!open){a.style.maxHeight=a.scrollHeight+'px';b.querySelector('span').textContent='−'}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const n=+e.target.dataset.n,t0=performance.now();
+const tick=t=>{const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(tick)};
+requestAnimationFrame(tick)}),{threshold:.5});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
