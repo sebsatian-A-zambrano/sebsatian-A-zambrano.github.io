@@ -1,73 +1,608 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Realiza Bauru — prévia do agente de IA 24h</title>
-<meta name="description" content="Prévia demonstrativa: agente de IA no WhatsApp que qualifica leads imobiliários 24h para a Realiza Bauru.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realiza Bauru: o lead das 22h47, respondido</title>
+<meta name="description" content="Prévia demonstrativa de um agente de WhatsApp para a Realiza Bauru: qualifica o lead, indica imóveis e agenda a visita fora do horário comercial.">
+<script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js")}</script>
 <style>
-:root{--paper:#f7f3ea;--surface:#fffdf7;--ink:#18222e;--muted:#5b6572;--navy:#12263a;--gold:#b98a2f;--gold-soft:#f3e7cf;--line:#ddd3bd;--chat-in:#fff;--chat-out:#e7efdf;--focus:#8a6414}
-*{margin:0;padding:0;box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{border-bottom:1px solid var(--line)}nav .wrap{display:flex;justify-content:space-between;padding:16px 24px;align-items:center}
-.logo{font-family:Fraunces,serif;font-size:22px;font-weight:700}.logo span{color:var(--gold)}
-.tag{font-size:13px;color:var(--muted)}
-.hero{padding:64px 0 40px}.hero h1{font-family:Fraunces,serif;font-size:clamp(34px,5.5vw,56px);line-height:1.08;max-width:760px;text-wrap:balance}
-.hero p{color:var(--muted);font-size:18px;margin-top:18px;max-width:640px}
-.pill{display:inline-block;background:var(--gold-soft);color:#6d4f10;font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px 0 56px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
-h2{font-family:Fraunces,serif;font-size:28px;margin-bottom:8px}.sub{color:var(--muted);margin-bottom:20px}
-.chat{display:flex;flex-direction:column;gap:10px;background:#ece5d3;border-radius:12px;padding:18px}
-.b{max-width:86%;padding:10px 14px;border-radius:12px;font-size:15px}.b.in{background:var(--chat-in);align-self:flex-start}.b.out{background:var(--chat-out);align-self:flex-end}
-.b small{display:block;color:var(--muted);font-size:11px;margin-top:4px;text-align:right}
-ol{list-style:none;counter-reset:s}ol li{counter-increment:s;position:relative;padding:14px 0 14px 56px;border-bottom:1px solid var(--line)}
-ol li:last-child{border:0}ol li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border:2px solid var(--gold);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
-ol b{display:block}ol span{color:var(--muted);font-size:15px}
-.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:56px}@media(max-width:820px){.listings{grid-template-columns:1fr}}
-.listing{background:var(--navy);color:#f4efe2;border-radius:14px;padding:24px}.listing .price{font-family:Fraunces,serif;font-size:26px;color:#e8c877}
-.listing p{color:#c9d2dc;font-size:15px}.demo{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#e8c877;font-weight:700}
-.cta{background:var(--navy);color:#f7f3ea;border-radius:16px;padding:40px;margin-bottom:64px}.cta h2{color:#fff}.cta p{color:#c9d2dc;max-width:620px}
-.btn{display:inline-block;margin-top:22px;background:var(--gold);color:#fff;font-weight:700;padding:15px 24px;border-radius:10px;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-</style></head><body>
-<nav><div class="wrap"><div class="logo">Realiza <span>Bauru</span></div><div class="tag">Prévia demonstrativa · imóveis fictícios</div></div></nav>
-<header class="hero"><div class="wrap">
-<span class="pill">Agente de IA no WhatsApp · 24h</span>
-<h1>O lead chama à noite. O agente qualifica. O corretor recebe pronto.</h1>
-<p>Prévia personalizada para a Realiza Bauru: imóveis novos, usados e leilão Caixa, com simulação de financiamento. O agente pergunta bairro, valor e tipo, mostra opções compatíveis e agenda a visita — sem deixar lead esfriar fora do horário.</p>
-</div></header>
-<main class="wrap">
-<div class="grid">
-<section class="card"><h2>Como a conversa acontece</h2><p class="sub">Exemplo demonstrativo, às 22h14 de um domingo.</p>
-<div class="chat">
-<div class="b in">Oi! Vi um apartamento de vocês. Ainda está disponível?<small>22:14</small></div>
-<div class="b out">Olá! Sou o assistente da Realiza Bauru. Consigo te ajudar agora mesmo. Você procura para morar ou investir? E em qual bairro e faixa de valor?<small>22:14</small></div>
-<div class="b in">Morar. Vila Independência ou perto, até R$ 380 mil. Dá financiamento?</div>
-<div class="b out">Dá sim — trabalhamos com simulação e financiamento, inclusive leilão Caixa. Separei 2 opções no seu perfil (demonstrativas). Quer que eu agende uma visita amanhã às 10h ou às 15h?</div>
-<div class="b in">15h pode.</div>
-<div class="b out">Agendado. Já passei seu perfil para o corretor responsável, que confirma com você no horário comercial. Obrigado!</div>
-</div></section>
-<section class="card"><h2>O fluxo, passo a passo</h2><p class="sub">Modelo n8n já pronto, personalizado para a Realiza.</p>
-<ol>
-<li><b>Recebe no WhatsApp 24h</b><span>Webhook de entrada, resposta em segundos, inclusive noite e fim de semana.</span></li>
-<li><b>Qualifica o lead</b><span>Bairro, valor, tipo de imóvel, morar ou investir, financiamento ou leilão Caixa.</span></li>
-<li><b>Mostra opções compatíveis</b><span>Consulta a carteira da Realiza e só apresenta o que encaixa no perfil.</span></li>
-<li><b>Agenda a visita</b><span>Propõe horários, confirma e registra — sem retrabalho da equipe.</span></li>
-<li><b>Passa para o corretor</b><span>Handoff com o resumo completo: perfil, opções vistas e horário marcado. Sem inventar preço nem condição.</span></li>
-</ol></section>
-</div>
-<h2 style="margin-bottom:16px">Opções que o agente mostraria</h2>
-<div class="listings">
-<article class="listing"><div class="demo">Demonstrativo</div><h3>Apto. Vila Independência</h3><div class="price">R$ 365.000</div><p>2 quartos · 68 m² · financiamento simulável</p></article>
-<article class="listing"><div class="demo">Demonstrativo</div><h3>Casa Jardim Estoril</h3><div class="price">R$ 520.000</div><p>3 quartos · quintal · aceita proposta</p></article>
-<article class="listing"><div class="demo">Demonstrativo</div><h3>Leilão Caixa — Centro</h3><div class="price">a partir de R$ 210.000</div><p>Oportunidade de leilão · condições a confirmar com o corretor</p></article>
-</div>
-<section class="cta"><h2>Tenho este modelo já pronto</h2>
-<p>O que você gostaria de mudar para ter mais a cara da Realiza? Trocamos carteira, bairros, tom de voz e regras de financiamento pelos dados reais de vocês — e o agente passa a atender no WhatsApp da imobiliária.</p>
-<a class="btn" href="https://sebsatian-a-zambrano.github.io/Portafolio/">Ver catálogo de Sebastian</a></section>
+/* Hallmark · v2.0.0 · theme: custom navy ink and gold on cream (by request) · genre: editorial · posture: restrained · hero: split ledge, headline left and live chat right · nav: wordmark + one link · footer: single line · signature: auto-playing WhatsApp conversation at 22:47 that books the visit */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, the calculator asks for trust, so every input is a slider the reader controls and the result is labeled simulation */
+/* Hallmark · waive 38iii · gold phrase appears once, only in the hero headline · the 22:47 question is the signature, gold marks who answers */
+/* Hallmark · dismissed 76 · the three Unsplash photo IDs were supplied by the requester for this preview · user-supplied images, credited in the footer */
+:root{
+  --color-navy:#0a1628;
+  --color-navy-2:#10213c;
+  --color-navy-3:#1a3054;
+  --color-gold:#c99a3c;
+  --color-gold-2:#e3bc6b;
+  --color-gold-soft:#f3e5c8;
+  --color-cream:#f7f1e3;
+  --color-cream-2:#efe5d0;
+  --color-surface:#fdfaf2;
+  --color-ink:#16233a;
+  --color-muted:#5c6577;
+  --color-muted-dark:#a9b4c8;
+  --color-line:#ddd0b8;
+  --color-line-dark:#2a4066;
+  --color-wa-head:#0b3d34;
+  --color-wa-bg:#e9e2d4;
+  --color-wa-in:#fdfcf8;
+  --color-wa-out:#d9f2c2;
+  --color-wa-ink:#1d2b26;
+  --color-wa-time:#4d5f56;
+  --color-glow:rgba(201,154,60,.22);
+  --color-shadow:rgba(10,22,40,.28);
+  --color-shadow-soft:rgba(10,22,40,.12);
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px; --space-24:96px;
+  --radius-s:8px; --radius-m:14px; --radius-l:22px; --radius-xl:36px;
+  --wrap:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--color-cream);color:var(--color-ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-family:var(--font-display);font-weight:400;overflow-wrap:break-word;min-width:0;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--color-gold);outline-offset:3px;border-radius:var(--radius-s)}
+::selection{background:var(--color-gold);color:var(--color-navy)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--space-6)}
+
+/* nav */
+.nav{background:var(--color-navy);color:var(--color-cream)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding-block:var(--space-5)}
+.wordmark{font-family:var(--font-display);font-size:26px;letter-spacing:.01em;text-decoration:none}
+.wordmark strong{color:var(--color-gold-2);font-weight:400}
+.wordmark small{display:block;font-size:13px;color:var(--color-muted-dark);margin-top:var(--space-1)}
+.nav a.link{font-size:15px;color:var(--color-cream);text-decoration:none;border-bottom:1px solid var(--color-gold);padding-bottom:var(--space-1);white-space:nowrap;transition:color .25s var(--ease)}
+.nav a.link:hover{color:var(--color-gold-2)}
+.nav a.link:active{color:var(--color-gold)}
+
+/* hero */
+.hero{background:radial-gradient(720px 460px at 82% 8%,var(--color-glow),transparent 62%),var(--color-navy);color:var(--color-cream)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--space-16);align-items:center;padding-block:var(--space-16) var(--space-24)}
+.hero h1{font-size:clamp(42px,5.6vw,68px);line-height:1.04;letter-spacing:-.01em}
+.hero h1 .gold{color:var(--color-gold-2)}
+.lede{margin-top:var(--space-6);font-size:20px;line-height:1.5;color:var(--color-muted-dark);max-width:34ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
+.btn{display:inline-block;padding:var(--space-4) var(--space-6);border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
+.btn-gold{background:var(--color-gold);color:var(--color-navy)}
+.btn-gold:hover{background:var(--color-gold-2);transform:translateY(-2px)}
+.btn-gold:active{transform:translateY(0)}
+.btn-ghost{border:1px solid var(--color-line-dark);color:var(--color-cream)}
+.btn-ghost:hover{border-color:var(--color-gold);color:var(--color-gold-2);transform:translateY(-2px)}
+.btn-ghost:active{transform:translateY(0)}
+.btn:disabled{background:var(--color-line);color:var(--color-ink);cursor:not-allowed}
+.hero-note{margin-top:var(--space-8);font-size:15px;color:var(--color-muted-dark)}
+.hero-note strong{color:var(--color-cream);font-weight:600}
+
+/* chat */
+.chat-col{justify-self:end;width:min(400px,100%)}
+.handset{background:var(--color-navy-2);border-radius:var(--radius-xl);padding:var(--space-3);box-shadow:0 32px 64px var(--color-shadow)}
+.screen{border-radius:28px;overflow:hidden;background:var(--color-wa-bg);display:flex;flex-direction:column}
+.chat-head{background:var(--color-wa-head);color:var(--color-surface);padding:var(--space-4) var(--space-5);display:flex;align-items:center;gap:var(--space-3)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--color-gold);color:var(--color-navy);font-family:var(--font-display);font-size:19px;display:grid;place-items:center;flex:none}
+.chat-head .who{line-height:1.25;min-width:0}
+.chat-head .who b{display:block;font-size:16px;font-weight:600}
+.chat-head .who span{font-size:13px;color:var(--color-gold-soft)}
+.chat-clock{margin-left:auto;font-family:var(--font-mono);font-size:14px;color:var(--color-gold-soft)}
+.chat-body{padding:var(--space-5) var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);height:520px;overflow-y:auto;scrollbar-width:thin}
+.day{align-self:center;background:var(--color-surface);color:var(--color-wa-time);font-size:12.5px;padding:var(--space-1) var(--space-3);border-radius:var(--radius-s);margin-bottom:var(--space-2)}
+.msg{max-width:84%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-m);font-size:15px;line-height:1.42;color:var(--color-wa-ink);box-shadow:0 1px 2px var(--color-shadow-soft)}
+.msg p{display:inline}
+.msg time{font-size:11.5px;color:var(--color-wa-time);margin-left:var(--space-2);white-space:nowrap}
+.msg-in{align-self:flex-start;background:var(--color-wa-in);border-top-left-radius:var(--radius-s)}
+.msg-out{align-self:flex-end;background:var(--color-wa-out);border-top-right-radius:var(--radius-s)}
+.js .msg{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .38s var(--ease),transform .38s var(--ease)}
+.js .msg.shown{opacity:1;transform:translateY(0) scale(1)}
+.mini-prop{margin-top:var(--space-2);border-radius:var(--radius-s);overflow:hidden;background:var(--color-surface)}
+.mini-prop img{width:100%;height:118px;object-fit:cover}
+.mini-prop .mp-body{padding:var(--space-3)}
+.mini-prop b{font-size:15px}
+.mini-prop .mp-price{font-family:var(--font-display);font-size:19px;color:var(--color-navy)}
+.mini-prop .mp-meta{font-size:13px;color:var(--color-muted)}
+.typing{align-self:flex-start;background:var(--color-wa-in);border-radius:var(--radius-m);border-top-left-radius:var(--radius-s);padding:var(--space-3) var(--space-4);display:none;gap:var(--space-1);box-shadow:0 1px 2px var(--color-shadow-soft)}
+.typing.on{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--color-wa-time);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chat-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--color-surface);font-size:13px;color:var(--color-muted)}
+.replay{background:none;border:0;padding:var(--space-2) var(--space-3);font:inherit;font-size:13.5px;font-weight:600;color:var(--color-navy);cursor:pointer;border-radius:999px;transition:background-color .25s var(--ease)}
+.replay:hover{background:var(--color-gold-soft)}
+.replay:active{background:var(--color-cream-2)}
+.replay:disabled{color:var(--color-muted);cursor:not-allowed;background:none}
+
+/* sections */
+section{padding-block:var(--space-24)}
+.sec-head{max-width:640px;margin-bottom:var(--space-12)}
+.sec-head h2{font-size:clamp(32px,4vw,46px);line-height:1.12}
+.sec-head p{margin-top:var(--space-4);color:var(--color-muted);font-size:18px}
+
+/* properties */
+.props{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-6);align-items:start}
+.prop{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-l);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.prop:hover{transform:translateY(-6px);box-shadow:0 24px 44px var(--color-shadow-soft)}
+.prop img{width:100%;height:220px;object-fit:cover}
+.prop:first-child img{height:264px}
+.prop-body{padding:var(--space-6)}
+.prop .where{font-size:14.5px;color:var(--color-muted)}
+.prop h3{font-size:23px;line-height:1.2;margin-top:var(--space-1)}
+.prop .price{font-variant-numeric:tabular-nums;font-family:var(--font-display);font-size:30px;color:var(--color-navy);margin-top:var(--space-3)}
+.prop ul{list-style:none;margin:var(--space-4) 0 0;padding:var(--space-4) 0 0;border-top:1px solid var(--color-line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2) var(--space-4);font-size:14.5px;color:var(--color-muted)}
+.score{margin-top:var(--space-5)}
+.score-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--color-muted)}
+.score-row b{font-family:var(--font-display);font-size:20px;color:var(--color-navy);font-weight:400}
+.bar{height:8px;border-radius:999px;background:var(--color-cream-2);margin-top:var(--space-2);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--color-gold);transform-origin:left center;transform:scaleX(var(--score))}
+.js .bar-fill{transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.js .inview .bar-fill{transform:scaleX(var(--score))}
+.props-note{margin-top:var(--space-8);color:var(--color-muted);font-size:15.5px;max-width:62ch}
+
+/* dark scheduling */
+.dark{background:var(--color-navy);color:var(--color-cream)}
+.dark .sec-head p{color:var(--color-muted-dark)}
+.sched{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--space-12);align-items:start}
+.hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4)}
+.hour-btn{appearance:none;text-align:left;background:var(--color-navy-2);border:1px solid var(--color-line-dark);border-radius:var(--radius-m);padding:var(--space-5);color:var(--color-cream);font:inherit;cursor:pointer;transition:transform .3s var(--ease),border-color .3s var(--ease),background-color .3s var(--ease)}
+.hour-btn:hover{transform:translateY(-3px);border-color:var(--color-gold)}
+.hour-btn:active{transform:translateY(0)}
+.hour-btn .hour{font-family:var(--font-display);font-size:34px;display:block;line-height:1.1}
+.hour-btn .state{font-size:14px;color:var(--color-muted-dark)}
+.hour-btn.picked{background:var(--color-gold);border-color:var(--color-gold);color:var(--color-navy)}
+.hour-btn.picked .state{color:var(--color-navy-3);font-weight:600}
+.hour-btn:disabled{opacity:.45;cursor:not-allowed}
+.summary{background:var(--color-surface);color:var(--color-ink);border-radius:var(--radius-l);padding:var(--space-8)}
+.summary h3{font-size:25px}
+.summary .sub{color:var(--color-muted);font-size:14.5px;margin-top:var(--space-1)}
+.summary dl{margin:var(--space-6) 0 0;display:grid;gap:0}
+.summary .row{display:flex;justify-content:space-between;gap:var(--space-6);padding-block:var(--space-3);border-top:1px solid var(--color-line);font-size:15.5px}
+.summary dt{color:var(--color-muted)}
+.summary dd{margin:0;font-weight:600;text-align:right;transition:color .3s var(--ease)}
+.summary dd.waiting{color:var(--color-muted);font-weight:400}
+.summary .done{margin-top:var(--space-6);background:var(--color-gold-soft);border-radius:var(--radius-m);padding:var(--space-4) var(--space-5);font-size:15px;display:flex;gap:var(--space-3);align-items:flex-start}
+.summary .done svg{flex:none;margin-top:2px;color:var(--color-navy)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:start}
+.sliders{display:grid;gap:var(--space-8)}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);font-size:16px;font-weight:600}
+.field output{font-family:var(--font-display);font-size:26px;font-weight:400;color:var(--color-navy);white-space:nowrap}
+.field input[type=range]{width:100%;margin-top:var(--space-3);accent-color:var(--color-gold);height:32px;cursor:pointer}
+.field .hint{font-size:14px;color:var(--color-muted)}
+.calc-out{background:var(--color-navy);color:var(--color-cream);border-radius:var(--radius-l);padding:var(--space-8)}
+.calc-out .sim{font-size:14px;color:var(--color-gold-2)}
+.calc-out .big{font-variant-numeric:tabular-nums;font-family:var(--font-display);font-size:clamp(44px,5vw,62px);line-height:1.05;margin-top:var(--space-3)}
+.calc-out .big-label{color:var(--color-muted-dark);margin-top:var(--space-2)}
+.calc-out hr{border:0;border-top:1px solid var(--color-line-dark);margin:var(--space-8) 0}
+.calc-out .second{font-family:var(--font-display);font-size:36px;line-height:1.1}
+.calc-out .fine{font-size:14px;color:var(--color-muted-dark);margin-top:var(--space-6)}
+
+/* flow */
+.flow-sec{background:var(--color-cream-2)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-4)}
+.flow::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:2px;background:var(--color-line)}
+.node{position:relative;padding-top:var(--space-16)}
+.node .n{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:var(--color-navy);color:var(--color-gold-2);font-family:var(--font-display);font-size:22px;display:grid;place-items:center}
+.node-code{font-family:var(--font-mono);font-size:14.5px;color:var(--color-navy);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-s);padding:var(--space-2) var(--space-3);display:inline-block;overflow-wrap:anywhere}
+.node p{margin-top:var(--space-3);font-size:15px;color:var(--color-muted)}
+
+/* closing */
+.closing{text-align:left}
+.closing h2{font-size:clamp(34px,4.6vw,54px);line-height:1.12;max-width:20ch}
+.closing p{margin-top:var(--space-6);font-size:19px;color:var(--color-muted);max-width:56ch}
+.closing .btn{margin-top:var(--space-8)}
+.pilot{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-12)}
+.pilot div{border-top:2px solid var(--color-gold);padding-top:var(--space-4);flex:1 1 220px}
+.pilot b{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--color-navy);display:block}
+.pilot span{color:var(--color-muted);font-size:15px}
+
+footer{background:var(--color-navy);color:var(--color-muted-dark);padding-block:var(--space-10);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-10);justify-content:space-between}
+footer a{color:var(--color-cream)}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-12);padding-block:var(--space-12) var(--space-16)}
+  .chat-col{justify-self:center}
+  .props{grid-template-columns:minmax(0,1fr)}
+  .prop:first-child img,.prop img{height:230px}
+  .sched,.calc{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+  .flow::before{left:26px;right:auto;top:4%;bottom:4%;width:2px;height:auto}
+  .node{padding-top:0;padding-left:76px;min-height:54px}
+  section{padding-block:var(--space-16)}
+  .chat-body{height:480px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .msg,.bar-fill{opacity:1!important;transform:none!important}
+  .bar-fill{transform:scaleX(var(--score))!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#topo">Realiza <strong>Bauru</strong><small>prévia preparada para a equipe</small></a>
+    <a class="link" href="https://sebsatian-a-zambrano.github.io/Portafolio/">Portfólio de Sebastian</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Às 22h47, o lead chama. <span class="gold">Quem responde?</span></h1>
+        <p class="lede">Um agente no WhatsApp da Realiza que atende na hora, qualifica e agenda a visita enquanto a equipe descansa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#calculadora">Testar a simulação</a>
+          <a class="btn btn-ghost" href="#imoveis">Ver os imóveis indicados</a>
+        </div>
+        <p class="hero-note"><strong>Novos, usados e leilão Caixa</strong> atendidos no mesmo número, com o resumo pronto para o corretor.</p>
+      </div>
+
+      <div class="chat-col">
+        <div class="handset">
+          <div class="screen">
+            <div class="chat-head">
+              <span class="avatar" aria-hidden="true">R</span>
+              <span class="who"><b>Realiza Bauru</b><span>online agora</span></span>
+              <span class="chat-clock" id="chatClock" aria-hidden="true">22:47</span>
+            </div>
+            <div class="chat-body" id="chatBody" aria-label="Conversa demonstrativa no WhatsApp">
+              <span class="day">hoje</span>
+
+              <div class="msg msg-out" data-time="22:47"><p>Boa noite! Vi um imóvel no site de vocês. Ainda está disponível?</p><time>22:47</time></div>
+              <div class="msg msg-in" data-time="22:47" data-agent><p>Boa noite! Está sim. Para eu te mostrar as melhores opções, em qual bairro você procura?</p><time>22:47</time></div>
+              <div class="msg msg-out" data-time="22:48" data-summary="bairro:Jardim América"><p>Jardim América, ou perto dali.</p><time>22:48</time></div>
+              <div class="msg msg-in" data-time="22:48" data-agent><p>Perfeito. E qual faixa de valor você tem em mente?</p><time>22:48</time></div>
+              <div class="msg msg-out" data-time="22:49" data-summary="faixa:até R$ 450 mil|quartos:3 quartos"><p>Até R$ 450 mil. Preciso de 3 quartos.</p><time>22:49</time></div>
+              <div class="msg msg-in" data-time="22:49" data-agent><p>Anotado. A compra seria à vista ou financiada?</p><time>22:49</time></div>
+              <div class="msg msg-out" data-time="22:50" data-summary="pagamento:financiamento, com entrada"><p>Financiada. Já tenho a entrada guardada.</p><time>22:50</time></div>
+              <div class="msg msg-in" data-time="22:50" data-agent>
+                <p>Ótimo. Encontrei uma opção que combina com o que você pediu:</p>
+                <div class="mini-prop">
+                  <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=720&amp;q=80" alt="Fachada de casa residencial com jardim" fetchpriority="high">
+                  <div class="mp-body">
+                    <b>Casa no Jardim América</b>
+                    <div class="mp-price">R$ 439 mil</div>
+                    <div class="mp-meta">3 quartos, 2 vagas, 148 m²</div>
+                  </div>
+                </div>
+                <time>22:50</time>
+              </div>
+              <div class="msg msg-out" data-time="22:51"><p>Gostei! Consigo visitar amanhã?</p><time>22:51</time></div>
+              <div class="msg msg-in" data-time="22:51" data-agent><p>Consigo agendar. Tenho 10h, 13h30 ou 15h30. Qual fica melhor para você?</p><time>22:51</time></div>
+              <div class="msg msg-out" data-time="22:52"><p>15h30, por favor.</p><time>22:52</time></div>
+              <div class="msg msg-in" data-time="22:52" data-agent data-confirm><p>Visita confirmada para amanhã às 15h30. O corretor recebe agora o resumo da nossa conversa. Até lá!</p><time>22:52</time></div>
+
+              <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div class="chat-foot">
+              <span>Conversa demonstrativa, em repetição</span>
+              <button class="replay" id="replay" type="button">Rever conversa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="imoveis">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ele não manda a lista inteira. Manda o que combina.</h2>
+        <p>A partir do bairro, da faixa e dos quartos, o agente cruza a carteira da Realiza e indica poucas opções, na ordem certa.</p>
+      </div>
+      <div class="props">
+        <article class="prop">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Fachada de casa residencial com jardim e garagem" loading="lazy">
+          <div class="prop-body">
+            <p class="where">Jardim América, Bauru</p>
+            <h3>Casa térrea com quintal</h3>
+            <p class="price">R$ 439 mil</p>
+            <ul><li>3 quartos</li><li>2 vagas</li><li>148 m²</li><li>aceita financiamento</li></ul>
+            <div class="score">
+              <div class="score-row"><span>compatibilidade com o pedido</span><b>96%</b></div>
+              <div class="bar"><div class="bar-fill" style="--score:.96"></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="prop">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Sala de estar clara de apartamento" loading="lazy">
+          <div class="prop-body">
+            <p class="where">Vila Aviação, Bauru</p>
+            <h3>Apartamento perto do parque</h3>
+            <p class="price">R$ 425 mil</p>
+            <ul><li>3 quartos</li><li>1 vaga</li><li>112 m²</li><li>aceita financiamento</li></ul>
+            <div class="score">
+              <div class="score-row"><span>compatibilidade com o pedido</span><b>91%</b></div>
+              <div class="bar"><div class="bar-fill" style="--score:.91"></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="prop">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Fachada de casa branca com gramado" loading="lazy">
+          <div class="prop-body">
+            <p class="where">Jardim Estoril, Bauru</p>
+            <h3>Casa em rua tranquila</h3>
+            <p class="price">R$ 449 mil</p>
+            <ul><li>3 quartos</li><li>2 vagas</li><li>161 m²</li><li>aceita financiamento</li></ul>
+            <div class="score">
+              <div class="score-row"><span>compatibilidade com o pedido</span><b>88%</b></div>
+              <div class="bar"><div class="bar-fill" style="--score:.88"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="props-note">A mesma conversa vale para lançamento, usado e leilão Caixa: muda a carteira consultada, não muda o atendimento. Os imóveis desta prévia são fictícios.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="visita">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>A visita nasce marcada. O corretor acorda com o resumo.</h2>
+        <p>Quando o lead escolhe o horário na conversa, a agenda e o resumo ao lado se atualizam na hora. Repare no horário das 15h30.</p>
+      </div>
+      <div class="sched">
+        <div class="hours" role="group" aria-label="Horários de visita de amanhã">
+          <button class="hour-btn" type="button" data-hour="10:00" aria-pressed="false"><span class="hour">10h00</span><span class="state">livre</span></button>
+          <button class="hour-btn" type="button" data-hour="13:30" aria-pressed="false"><span class="hour">13h30</span><span class="state">livre</span></button>
+          <button class="hour-btn picked" type="button" data-hour="15:30" aria-pressed="true"><span class="hour">15h30</span><span class="state">escolhido</span></button>
+          <button class="hour-btn" type="button" data-hour="17:00" aria-pressed="false"><span class="hour">17h00</span><span class="state">livre</span></button>
+        </div>
+        <div class="summary" aria-live="polite">
+          <h3>Resumo para o corretor</h3>
+          <p class="sub">Gerado da conversa das 22h47, sem ninguém digitar nada.</p>
+          <dl>
+            <div class="row"><dt>Bairro</dt><dd data-field="bairro">Jardim América</dd></div>
+            <div class="row"><dt>Faixa de valor</dt><dd data-field="faixa">até R$ 450 mil</dd></div>
+            <div class="row"><dt>Quartos</dt><dd data-field="quartos">3 quartos</dd></div>
+            <div class="row"><dt>Pagamento</dt><dd data-field="pagamento">financiamento, com entrada</dd></div>
+            <div class="row"><dt>Visita</dt><dd data-field="visita">amanhã às 15h30</dd></div>
+          </dl>
+          <p class="done" id="summaryDone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span id="summaryDoneText">Lead qualificado e visita marcada. É só o corretor aparecer.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Quanto esfria enquanto ninguém responde?</h2>
+        <p>Arraste os valores para a realidade da Realiza. A conta é uma simulação, com as hipóteses escritas ao lado.</p>
+      </div>
+      <div class="calc">
+        <div class="sliders">
+          <div class="field">
+            <label for="leads">Leads por mês <output id="leadsOut" for="leads">120</output></label>
+            <input type="range" id="leads" min="20" max="400" step="10" value="120">
+            <p class="hint">Contatos que chegam pelo WhatsApp, site e portais.</p>
+          </div>
+          <div class="field">
+            <label for="fora">Chegam fora do horário <output id="foraOut" for="fora">35%</output></label>
+            <input type="range" id="fora" min="5" max="70" step="5" value="35">
+            <p class="hint">Noite, almoço, fim de semana e feriado.</p>
+          </div>
+          <div class="field">
+            <label for="comissao">Comissão média por venda <output id="comissaoOut" for="comissao">R$ 12.000</output></label>
+            <input type="range" id="comissao" min="3000" max="30000" step="500" value="12000">
+            <p class="hint">Valor que fica com a imobiliária em uma venda típica.</p>
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="sim">Simulação com os seus números</p>
+          <p class="big" id="coldOut">42 leads</p>
+          <p class="big-label">esfriando por mês, esperando resposta até o dia seguinte.</p>
+          <hr>
+          <p class="second" id="riskOut">R$ 10.080</p>
+          <p class="big-label">em comissão em risco por mês.</p>
+          <p class="fine">Hipótese da simulação: 1 em cada 50 leads fora do horário viraria venda se fosse atendido na hora. Ajuste os controles e julgue com os números de vocês.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Por trás da conversa, um fluxo simples.</h2>
+        <p>Automação em n8n, ligada ao número que vocês já usam. Cada etapa tem um trabalho só.</p>
+      </div>
+      <div class="flow">
+        <div class="node"><span class="n" aria-hidden="true">1</span><span class="node-code">whatsapp.trigger</span><p>A mensagem chega e o atendimento começa em segundos.</p></div>
+        <div class="node"><span class="n" aria-hidden="true">2</span><span class="node-code">ia.qualifica</span><p>Bairro, faixa, quartos e forma de pagamento, em conversa natural.</p></div>
+        <div class="node"><span class="n" aria-hidden="true">3</span><span class="node-code">busca.imoveis</span><p>Consulta a carteira e ordena pelo que combina com o pedido.</p></div>
+        <div class="node"><span class="n" aria-hidden="true">4</span><span class="node-code">agenda.visita</span><p>Oferece horários livres e confirma a visita com o lead.</p></div>
+        <div class="node"><span class="n" aria-hidden="true">5</span><span class="node-code">corretor.resumo</span><p>Entrega o resumo pronto para quem vai atender pessoalmente.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Tenho este modelo já pronto. O que vocês mudariam para ter mais a cara da Realiza?</h2>
+      <p>O tom da conversa, as perguntas de qualificação e a carteira consultada são ajustados com a equipe antes de entrar no ar.</p>
+      <div class="pilot">
+        <div><b>14 dias</b><span>de piloto no número de vocês, sem trocar a rotina da equipe</span></div>
+        <div><b>até 30 imóveis</b><span>da carteira real ligados ao agente durante o piloto</span></div>
+        <div><b>resumo diário</b><span>dos leads atendidos fora do horário, para vocês avaliarem</span></div>
+      </div>
+      <a class="btn btn-gold" href="https://sebsatian-a-zambrano.github.io/Portafolio/">Conhecer o trabalho de Sebastian</a>
+    </div>
+  </section>
+
 </main>
-<footer><div class="wrap">Prévia demonstrativa preparada por Sebastian Zambrano · imóveis e valores fictícios, apenas para mostrar o fluxo.</div></footer>
-</body></html>
+
+<footer>
+  <div class="wrap">
+    <p>Prévia demonstrativa preparada para a Realiza Bauru. Imóveis, valores e conversa são fictícios. Fotos de Unsplash.</p>
+    <p><a href="https://sebsatian-a-zambrano.github.io/Portafolio/">Portfólio de Sebastian Zambrano</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt = new Intl.NumberFormat("pt-BR");
+  var money = function(v){ return "R$ " + fmt.format(Math.round(v)); };
+
+  /* ---------- ROI calculator ---------- */
+  var leads = document.getElementById("leads"),
+      fora = document.getElementById("fora"),
+      comissao = document.getElementById("comissao");
+  function calc(){
+    var l = +leads.value, f = +fora.value, c = +comissao.value;
+    var cold = l * f / 100;
+    document.getElementById("leadsOut").textContent = fmt.format(l);
+    document.getElementById("foraOut").textContent = f + "%";
+    document.getElementById("comissaoOut").textContent = money(c);
+    document.getElementById("coldOut").textContent = fmt.format(Math.round(cold)) + " leads";
+    document.getElementById("riskOut").textContent = money(cold / 50 * c);
+  }
+  [leads, fora, comissao].forEach(function(el){ el.addEventListener("input", calc); });
+  calc();
+
+  /* ---------- compatibility bars ---------- */
+  var props = document.querySelector(".props");
+  if (props && "IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { props.classList.add("inview"); io.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(props);
+  } else if (props) {
+    props.classList.add("inview");
+  }
+
+  /* ---------- scheduling slots (manual preview) ---------- */
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".hour-btn"));
+  function pickSlot(hour, byLead){
+    slots.forEach(function(s){
+      var on = s.getAttribute("data-hour") === hour;
+      s.classList.toggle("picked", on);
+      s.setAttribute("aria-pressed", on ? "true" : "false");
+      s.querySelector(".state").textContent = on ? (byLead ? "escolhido" : "horário selecionado") : "livre";
+    });
+  }
+  function clearSlots(){
+    slots.forEach(function(s){
+      s.classList.remove("picked");
+      s.setAttribute("aria-pressed", "false");
+      s.querySelector(".state").textContent = "livre";
+    });
+  }
+  slots.forEach(function(s){
+    s.addEventListener("click", function(){
+      pickSlot(s.getAttribute("data-hour"), false);
+      setField("visita", "amanhã às " + s.getAttribute("data-hour").replace(":", "h"));
+    });
+  });
+
+  /* ---------- corretor summary ---------- */
+  var fields = {};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    fields[el.getAttribute("data-field")] = el;
+  });
+  var doneText = document.getElementById("summaryDoneText");
+  function setField(name, value){
+    var el = fields[name];
+    if (!el) return;
+    el.textContent = value;
+    el.classList.remove("waiting");
+  }
+  function resetSummary(){
+    Object.keys(fields).forEach(function(k){
+      fields[k].textContent = "aguardando a conversa";
+      fields[k].classList.add("waiting");
+    });
+    doneText.textContent = "A conversa está acontecendo agora, no topo da página.";
+  }
+
+  /* ---------- live chat simulation ---------- */
+  var body = document.getElementById("chatBody"),
+      typing = document.getElementById("typing"),
+      clock = document.getElementById("chatClock"),
+      msgs = Array.prototype.slice.call(body.querySelectorAll(".msg")),
+      replay = document.getElementById("replay"),
+      timers = [], runId = 0;
+
+  function later(fn, ms, id){
+    timers.push(setTimeout(function(){
+      if (id !== runId) return;
+      if (document.hidden) { later(fn, 600, id); return; }
+      fn();
+    }, ms));
+  }
+  function scrollChat(){ body.scrollTop = body.scrollHeight; }
+
+  function play(){
+    var id = ++runId;
+    timers.forEach(clearTimeout); timers = [];
+    msgs.forEach(function(m){ m.classList.remove("shown"); });
+    typing.classList.remove("on");
+    clock.textContent = "22:47";
+    resetSummary();
+    clearSlots();
+    body.scrollTop = 0;
+
+    var t = 700;
+    msgs.forEach(function(m, i){
+      var isAgent = m.hasAttribute("data-agent");
+      if (isAgent) {
+        later(function(){ typing.classList.add("on"); scrollChat(); }, t, id);
+        t += 1050;
+      } else if (i > 0) {
+        t += 850;
+      }
+      later(function(){
+        typing.classList.remove("on");
+        m.classList.add("shown");
+        clock.textContent = m.getAttribute("data-time");
+        scrollChat();
+        var sum = m.getAttribute("data-summary");
+        if (sum) sum.split("|").forEach(function(pair){
+          var kv = pair.split(":");
+          setField(kv[0], kv.slice(1).join(":"));
+        });
+        if (m.hasAttribute("data-confirm")) {
+          pickSlot("15:30", true);
+          setField("visita", "amanhã às 15h30");
+          doneText.textContent = "Lead qualificado e visita marcada. É só o corretor aparecer.";
+        }
+      }, t, id);
+      t += isAgent ? 650 : 250;
+    });
+    later(play, t + 5200, id);
+  }
+
+  if (reduced) {
+    msgs.forEach(function(m){ m.classList.add("shown"); });
+    clock.textContent = "22:52";
+    replay.disabled = true;
+    replay.textContent = "Conversa completa acima";
+  } else {
+    replay.addEventListener("click", play);
+    play();
+  }
+})();
+</script>
+</body>
+</html>
