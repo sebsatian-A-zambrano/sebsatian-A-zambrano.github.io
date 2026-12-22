@@ -295,3 +295,39 @@ kbd {display:inline-grid;place-items:center;min-width:18px;height:19px;margin-ri
   h1 {font-size:min(11vw,19vh)}
   .masthead {min-height:68px}
 }
+
+/* ===== Nivel 2 visual: parallax depth, versus cinemático, impacto ===== */
+.backdrop {transform:scale(1.09) translate(var(--stage-x,0px),var(--stage-y,0px));will-change:transform}
+.match::before {content:'';position:absolute;inset:-2% -4%;z-index:0;pointer-events:none;
+  transform:translateX(calc(var(--stage-x,0px) * -1.7));
+  background:
+    linear-gradient(90deg,#04070bd9 0%,#04070b59 6%,transparent 13%,transparent 87%,#04070b59 94%,#04070bd9 100%),
+    linear-gradient(0deg,#05070c99 0%,transparent 16%,transparent 86%,#05070c73 100%)}
+.match::after {content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 92% 78% at 50% 44%,transparent 58%,#03050a66 100%)}
+.hud,.match-footer,.combo,#callout,#route,#techniques,.touch {position:relative;z-index:2}
+#callout {position:absolute}
+.combo,#route,#techniques {position:absolute}
+.match-footer {position:absolute}
+@media (min-aspect-ratio:1/1) {
+  .debut .entrance::after {content:'VS';position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);font:italic 400 clamp(90px,17vw,260px)/1 var(--display);
+    color:#f7dfae;text-shadow:0 6px 44px #000,0 2px 3px #201005;letter-spacing:-.04em;
+    animation:vs-slam .62s cubic-bezier(.16,1.4,.3,1) both}
+  .debut #splash {animation:splash-in .7s cubic-bezier(.2,.9,.25,1) both}
+  .debut .credit {animation:credit-in .55s .18s cubic-bezier(.2,.9,.25,1) both}
+}
+@keyframes vs-slam {from {opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-4deg)}
+  60% {opacity:1} to {opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+@keyframes splash-in {from {transform:translateX(9%);opacity:.2} to {transform:none;opacity:1}}
+@keyframes credit-in {from {transform:translateY(26px);opacity:0} to {transform:none;opacity:1}}
+#callout:not(:empty) {animation:callout-pop .34s cubic-bezier(.16,1.5,.3,1) both;
+  text-shadow:0 3px 24px #020507,0 2px 2px #111,0 0 42px #e8a94e59}
+@keyframes callout-pop {from {transform:translateX(-50%) scale(1.35);opacity:.4}
+  to {transform:translateX(-50%) scale(1);opacity:1}}
+.combo strong {text-shadow:0 2px 10px #000,0 0 26px #e8a94e66}
+.life {box-shadow:0 2px 12px #000a,inset 0 1px 0 #fff3}
+@media (prefers-reduced-motion:reduce) {
+  .backdrop,.match::before {transform:none}
+  .debut .entrance::after,.debut #splash,.debut .credit,#callout:not(:empty) {animation:none}
+}
