@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101717">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23101517'/%3E%3Cpath d='M32 7L57 32 32 57 7 32Z' stroke='%23e7b77e' stroke-width='3' fill='none'/%3E%3Cpath d='M32 19L35 29 45 32 35 35 32 45 29 35 19 32 29 29Z' fill='%23e7b77e'/%3E%3C/svg%3E">
   <title>Mortal Art — El duelo de los siglos</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=nivel2">
   
 </head>
 <body>
@@ -105,10 +105,10 @@
   <script>
 globalThis.mortalArtSheets={};
 </script>
-<script src="./pack1.js"></script><script src="./pack2.js"></script><script src="./pack3.js"></script><script src="./pack4.js"></script>
+<script src="./pack1.js?v=nivel2"></script><script src="./pack2.js?v=nivel2"></script><script src="./pack3.js?v=nivel2"></script><script src="./pack4.js?v=nivel2"></script>
 <script>
 for (const n of ["observatory", "florence", "painters", "einstein-portrait", "athena-portrait", "beasts"]) document.documentElement.style.setProperty('--img-'+n, 'url("'+globalThis.mortalArtSheets[n]+'")');
 </script>
-<script type="module" src="./game.js"></script>
+<script type="module" src="./game.js?v=nivel2"></script>
 </body>
 </html>
