@@ -63,7 +63,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none
 @keyframes swap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stage-actions{position:absolute;left:0;right:0;bottom:calc(1.1rem + env(safe-area-inset-bottom));z-index:16;
   display:flex;gap:.65rem;justify-content:center;padding:0 1.1rem}
-.btn{background:var(--flame);color:#fff;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;font-size:.95rem;
+.btn{white-space:nowrap;background:var(--flame);color:#fff;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;font-size:.95rem;
   box-shadow:0 16px 36px rgba(255,90,31,.42);transition:transform .15s}
 .btn:active{transform:scale(.96)}
 .btn.ghost{background:rgba(247,234,215,.1);border:1px solid var(--line);color:var(--cream);box-shadow:none;backdrop-filter:blur(8px)}
@@ -178,6 +178,57 @@ footer b{color:var(--cream)}
   .scroll-hint .chev,.sheet .pizza-top img{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ===== v3 WOW: cinematográfico ===== */
+.stage{--glow:255,90,31;background:
+ radial-gradient(95% 58% at 50% 112%,rgba(var(--glow),.42),transparent 62%),
+ radial-gradient(75% 45% at 50% 42%,rgba(var(--glow),.16),transparent 65%),
+ radial-gradient(70% 40% at 50% -8%,rgba(245,185,66,.12),transparent 60%),
+ linear-gradient(180deg,#140c06,var(--bg) 55%,#070302);transition:background .8s}
+.stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+#embers{position:absolute;inset:0;z-index:3;pointer-events:none}
+.giant-word{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+ font-family:Fraunces,serif;font-weight:700;font-size:clamp(7rem,34vw,17rem);letter-spacing:.02em;line-height:1;white-space:nowrap;
+ color:transparent;-webkit-text-stroke:1.5px rgba(247,234,215,.14)}
+.pizza-zone{width:min(114vw,560px);top:47%;z-index:10;perspective:1100px}
+.board{display:none}
+.pizza-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.glow-ring{position:absolute;inset:-4.5%;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 0deg,transparent 0 18%,rgba(var(--glow),.55) 26%,transparent 38% 62%,rgba(245,185,66,.4) 72%,transparent 84%);
+ filter:blur(14px);animation:ringspin 14s linear infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.pizza-shadow{position:absolute;left:8%;right:8%;bottom:-7%;height:9%;border-radius:50%;z-index:-1;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.85),transparent 70%);filter:blur(10px);will-change:transform,opacity}
+.pizza-disc{box-shadow:0 55px 120px rgba(0,0,0,.8),0 18px 50px rgba(var(--glow),.35),inset 0 0 0 3px rgba(0,0,0,.25)}
+.pizza-disc img{filter:saturate(1.12) contrast(1.05)}
+.steam{position:absolute;z-index:12;pointer-events:none;width:16%;height:34%;border-radius:50%;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(255,244,230,.5),transparent 70%);filter:blur(16px);opacity:0;
+ animation:steam 4.6s ease-in-out infinite}
+.steam.s1{left:30%;top:-16%}.steam.s2{left:50%;top:-20%;animation-delay:1.5s}.steam.s3{left:66%;top:-13%;animation-delay:2.8s}
+@keyframes steam{0%{transform:translateY(26%) scaleX(1);opacity:0}35%{opacity:.75}100%{transform:translateY(-72%) translateX(14%) scaleX(1.7);opacity:0}}
+.price-float{position:absolute;z-index:18;right:4%;top:24%;transform:rotate(4deg);
+ background:rgba(20,12,6,.66);border:1px solid rgba(245,185,66,.45);backdrop-filter:blur(10px);
+ border-radius:18px;padding:.55rem .9rem;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.55);animation:bobf 3.4s ease-in-out infinite}
+.price-float small{display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.price-float b{font-family:Fraunces,serif;font-size:1.35rem;color:var(--cream)}
+@keyframes bobf{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-9px)}}
+.price-float.pop{animation:pop .5s cubic-bezier(.2,1.4,.3,1),bobf 3.4s ease-in-out .5s infinite}
+@keyframes pop{0%{scale:.7}100%{scale:1}}
+.stage-head{top:calc(5.2rem + env(safe-area-inset-top))}
+.stage-head h1{font-size:clamp(2.3rem,10vw,4rem)}
+.stage-info{bottom:calc(5.2rem + env(safe-area-inset-bottom));z-index:16;background:linear-gradient(transparent,rgba(6,3,1,.9) 46%);padding-top:3.4rem}
+.stage-info h2{font-size:clamp(2.7rem,12.5vw,5.2rem);line-height:.98;text-shadow:0 14px 44px rgba(0,0,0,.8)}
+.stage-info h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.stage-info h2 .w i{display:inline-block;font-style:normal;animation:rise .65s cubic-bezier(.2,.9,.25,1) both}
+@keyframes rise{from{transform:translateY(110%) rotate(3deg);opacity:0}to{transform:none;opacity:1}}
+.stage-info .price{display:none}
+.btn{transition:transform .15s,box-shadow .25s}
+.btn:hover{box-shadow:0 20px 46px rgba(255,90,31,.6)}
+.sheet{background:linear-gradient(180deg,rgba(34,21,12,.97),rgba(18,11,6,.98));backdrop-filter:blur(16px);
+ box-shadow:0 -30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(247,234,215,.14)}
+.sheet .pizza-top{box-shadow:0 34px 70px rgba(0,0,0,.7),0 12px 40px rgba(255,90,31,.3)}
+@media(prefers-reduced-motion:reduce){.steam,.glow-ring,.price-float{animation:none}.steam{display:none}}
 </style>
 </head>
 <body>
@@ -197,11 +248,18 @@ footer b{color:var(--cream)}
       <p>Desça com o dedo. Sem PDF, sem baixar nada.</p>
     </div>
 
+    <canvas id="embers"></canvas>
+    <div class="giant-word" id="giant-word">FORNO</div>
     <div class="pizza-zone">
-      <div class="board"></div>
+      <div class="pizza-shadow" id="pizza-shadow"></div>
+      <div class="glow-ring"></div>
+      <div class="pizza-tilt" id="pizza-tilt">
       <div class="pizza-disc" id="pizza-disc" role="button" aria-label="Toque na pizza para ver ingredientes, alérgenos e preço" tabindex="0"></div>
       <div class="pizza-shine"></div>
+      </div>
+      <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
     </div>
+    <div class="price-float" id="price-float"><small>Média 35 cm</small><b id="pf-price"></b></div>
 
     <div class="dots" id="dots"></div>
     <div class="scroll-hint" id="scroll-hint">Deslize para girar<span class="chev">⌄</span></div>
@@ -214,7 +272,7 @@ footer b{color:var(--cream)}
     </div>
 
     <div class="stage-actions">
-      <button class="btn ghost" onclick="openDish(activePizza().id)">Ingredientes e alérgenos</button>
+      <button class="btn ghost" onclick="openDish(activePizza().id)">Ingredientes</button>
       <button class="btn" onclick="openDish(activePizza().id)">Pedir esta</button>
     </div>
   </div>
@@ -317,10 +375,10 @@ const SIZES = [
   {key:"grande", name:"Grande", cm:"45 cm", mult:1.38}
 ];
 const MENU = [
- {id:1,cat:"Pizzas",pizza:true,name:"Margherita da Casa",desc:"Molho de tomate pelati, muçarela de búfala, manjericão fresco e azeite extravirgem.",price:54.9,tag:"Mais pedida",pos:"50% 72%",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1000&auto=format&fit=crop",ing:["Massa 48h","Tomate pelati","Muçarela de búfala","Manjericão","Azeite"],alg:["Glúten","Leite"]},
- {id:2,cat:"Pizzas",pizza:true,name:"Pepperoni & Mel Picante",desc:"Pepperoni crocante, muçarela, mel com pimenta e orégano fresco.",price:64.9,tag:"Assinatura",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1000&auto=format&fit=crop",ing:["Massa 48h","Pepperoni","Muçarela","Mel picante","Orégano"],alg:["Glúten","Leite"]},
- {id:3,cat:"Pizzas",pizza:true,name:"Quatro Queijos Trufada",desc:"Muçarela, gorgonzola, parmesão, catupiry e fio de azeite trufado.",price:69.9,tag:"Premium",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop",ing:["Massa 48h","Muçarela","Gorgonzola","Parmesão","Catupiry","Azeite trufado"],alg:["Glúten","Leite"]},
- {id:4,cat:"Pizzas",pizza:true,name:"Vegetariana do Forno",desc:"Abobrinha, berinjela, pimentões assados, cebola roxa e muçarela.",price:58.9,tag:"Vegetariana",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=1000&auto=format&fit=crop",ing:["Massa 48h","Abobrinha","Berinjela","Pimentões","Cebola roxa","Muçarela"],alg:["Glúten","Leite"]},
+ {id:1,cat:"Pizzas",pizza:true,name:"Margherita da Casa",desc:"Molho de tomate pelati, muçarela de búfala, manjericão fresco e azeite extravirgem.",price:54.9,tag:"Mais pedida",img:"https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?q=80&w=1100&h=1100&auto=format&fit=crop&crop=focalpoint&fp-x=0.46&fp-y=0.5&fp-z=1.5",ing:["Massa 48h","Tomate pelati","Muçarela de búfala","Manjericão","Azeite"],alg:["Glúten","Leite"]},
+ {id:2,cat:"Pizzas",pizza:true,name:"Pepperoni & Mel Picante",desc:"Pepperoni crocante, muçarela, mel com pimenta e orégano fresco.",price:64.9,tag:"Assinatura",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1100&h=1100&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.47&fp-z=1.12",ing:["Massa 48h","Pepperoni","Muçarela","Mel picante","Orégano"],alg:["Glúten","Leite"]},
+ {id:3,cat:"Pizzas",pizza:true,name:"Quatro Queijos Trufada",desc:"Muçarela, gorgonzola, parmesão, catupiry e fio de azeite trufado.",price:69.9,tag:"Premium",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1100&h=1100&auto=format&fit=crop&crop=focalpoint&fp-x=0.74&fp-y=0.36&fp-z=1.35",ing:["Massa 48h","Muçarela","Gorgonzola","Parmesão","Catupiry","Azeite trufado"],alg:["Glúten","Leite"]},
+ {id:4,cat:"Pizzas",pizza:true,name:"Burrata & Rúcula",desc:"Burrata cremosa, rúcula fresca, tomate pelati e azeite extravirgem.",price:62.9,tag:"Fresca",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=1100&h=1100&auto=format&fit=crop&crop=focalpoint&fp-x=0.52&fp-y=0.5&fp-z=1.18",ing:["Massa 48h","Burrata","Rúcula","Tomate pelati","Azeite"],alg:["Glúten","Leite"]},
  {id:5,cat:"Massas",name:"Tagliatelle al Ragù",desc:"Massa fresca da casa com ragù de carne cozido por 6 horas.",price:62.9,tag:"Da casa",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=900&auto=format&fit=crop",ing:["Massa fresca","Ragù de carne","Parmesão","Manjericão"],alg:["Glúten","Ovo","Leite"]},
  {id:6,cat:"Entradas",name:"Burrata & Tomate Confit",desc:"Burrata cremosa, tomate confit, pesto e focaccia da casa.",price:42.9,tag:"Para começar",img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=900&auto=format&fit=crop",ing:["Burrata","Tomate confit","Pesto","Focaccia"],alg:["Glúten","Leite","Castanhas"]},
  {id:7,cat:"Entradas",name:"Bruschetta Rústica",desc:"Pão de fermentação natural, tomate, alho confit e manjericão.",price:29.9,tag:"Clássica",img:"https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&w=900&auto=format&fit=crop",ing:["Pão rústico","Tomate","Alho confit","Manjericão"],alg:["Glúten"]},
@@ -328,6 +386,7 @@ const MENU = [
  {id:9,cat:"Bebidas",name:"Limonada Siciliana",desc:"Limão siciliano, hortelã e água com gás. Refrescante de verdade.",price:16.9,tag:"Refrescante",img:"https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=900&auto=format&fit=crop",ing:["Limão siciliano","Hortelã","Água com gás"],alg:["Sem alérgenos"]}
 ];
 const PIZZAS = MENU.filter(d=>d.pizza);
+const GLOWS=["255,90,31","255,45,45","245,185,66","74,222,128"];
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const sizePrice = (d,s) => Math.round(d.price*s.mult) - 0.1;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -339,37 +398,81 @@ const wrap=document.getElementById("stage-wrap"), disc=document.getElementById("
 disc.innerHTML = PIZZAS.map(d=>`<img src="${d.img}" alt="${d.name}" style="object-position:${d.pos||"50% 50%"}">`).join("");
 const imgs=[...disc.querySelectorAll("img")];
 dots.innerHTML = PIZZAS.map((d,i)=>`<button class="dot" aria-label="Ir para ${d.name}" onclick="goPizza(${i})"></button>`).join("");
-let activeIdx=-1, ticking=false;
-function activePizza(){ return PIZZAS[Math.max(0,activeIdx)]; }
-function renderStage(){
-  ticking=false;
-  const total = wrap.offsetHeight - innerHeight;
-  const y = Math.min(Math.max(scrollY - wrap.offsetTop,0), total);
-  const progress = total>0 ? y/total : 0;
-  const f = progress*(PIZZAS.length-1);
-  const spin = reduced ? 0 : progress*640;
+let activeIdx=-1;
+const tilt=document.getElementById("pizza-tilt"), shadow=document.getElementById("pizza-shadow"),
+      giant=document.getElementById("giant-word"), stageEl=document.getElementById("stage"),
+      pf=document.getElementById("price-float");
+let cur=0, spinExtra=0, spinVel=0, lastCur=0, ptrX=0, ptrY=0;
+function targetProgress(){
+  const total=wrap.offsetHeight-innerHeight;
+  const y=Math.min(Math.max(scrollY-wrap.offsetTop,0),total);
+  return total>0?y/total:0;
+}
+function frame(){
+  const tp=targetProgress();
+  cur += (tp-cur)*(reduced?1:0.085);                 // inercia suave
+  if(Math.abs(tp-cur)<0.00005) cur=tp;
+  const vel=cur-lastCur; lastCur=cur;
+  spinVel*=0.94; spinExtra+=spinVel;                  // impulso de swipe/drag
+  const f=cur*(PIZZAS.length-1);
+  const spin=reduced?0:cur*720+spinExtra;
   imgs.forEach((im,i)=>{
     const d=Math.abs(i-f);
-    im.style.opacity = Math.max(0,1-d*1.35).toFixed(3);
-    im.style.transform = `rotate(${(spin + i*55).toFixed(1)}deg) scale(${(1-Math.min(d,1)*0.07).toFixed(3)})`;
-    im.style.zIndex = String(10-Math.round(d*3));
+    im.style.opacity=Math.max(0,1-d*1.5).toFixed(3);
+    im.style.filter=`saturate(1.12) contrast(1.05) blur(${Math.min(d,1)*5}px)`;
+    im.style.transform=`rotate(${(spin+i*55).toFixed(1)}deg) scale(${(1.04-Math.min(d,1)*0.1).toFixed(3)})`;
+    im.style.zIndex=String(10-Math.round(d*3));
   });
-  head.style.opacity = Math.max(0,1-progress*7).toFixed(3);
-  hint.style.opacity = progress>0.04 ? "0" : "1";
+  const tiltX=reduced?0:Math.max(-9,Math.min(9,vel*2600))+ptrY*4;
+  const tiltY=reduced?0:ptrX*7+Math.sin(cur*Math.PI*2)*2.5;
+  tilt.style.transform=`rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+  const sh=1+Math.min(Math.abs(vel)*22,.35);
+  shadow.style.transform=`scaleX(${sh.toFixed(3)}) translateX(${(-tiltY*2.2).toFixed(1)}px)`;
+  shadow.style.opacity=(0.85-Math.min(Math.abs(vel)*8,.3)).toFixed(2);
+  giant.style.transform=`translate(calc(-50% + ${(-cur*130).toFixed(0)}px),-50%)`;
+  head.style.opacity=Math.max(0,1-cur*7).toFixed(3);
+  hint.style.opacity=cur>0.04?"0":"1";
   const idx=Math.round(f);
   if(idx!==activeIdx){
     activeIdx=idx;
     const d=PIZZAS[idx];
+    stageEl.style.setProperty("--glow",GLOWS[idx]);
     document.getElementById("s-count").textContent=`0${idx+1} / 0${PIZZAS.length} · ${d.tag}`;
-    document.getElementById("s-name").textContent=d.name;
+    document.getElementById("s-name").innerHTML=d.name.split(" ").map((w,i)=>
+      `<span class="w"><i style="animation-delay:${i*90}ms">${w}</i></span>`).join(" ");
     document.getElementById("s-ing").textContent=d.ing.slice(1).join(" · ");
-    document.getElementById("s-price").innerHTML=`${fmt(d.price)} <small>média 35 cm</small>`;
+    document.getElementById("pf-price").textContent=fmt(d.price);
+    pf.classList.remove("pop"); void pf.offsetWidth; pf.classList.add("pop");
     dots.querySelectorAll(".dot").forEach((el,j)=>el.classList.toggle("active",j===idx));
-    info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap");
   }
+  requestAnimationFrame(frame);
 }
-addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(renderStage);} },{passive:true});
+function renderStage(){ cur=targetProgress(); }
 addEventListener("resize",renderStage);
+stageEl.addEventListener("pointermove",e=>{
+  ptrX=(e.clientX/innerWidth-.5)*2; ptrY=(e.clientY/innerHeight-.5)*2;
+},{passive:true});
+/* brasas do forno */
+(function(){
+  const cv=document.getElementById("embers"),ctx=cv.getContext("2d");
+  let W,H,parts=[];
+  function size(){W=cv.width=stageEl.clientWidth;H=cv.height=stageEl.clientHeight;}
+  size(); addEventListener("resize",size);
+  const N=reduced?0:46;
+  for(let i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,s:.12+Math.random()*.4,drift:Math.random()*6.28});
+  (function draw(t){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(pt=>{
+      pt.y-=pt.s/H*2.2; pt.x+=Math.sin(t/900+pt.drift)*.00035;
+      if(pt.y<-.02){pt.y=1.02;pt.x=Math.random();}
+      const flick=.55+.45*Math.sin(t/160+pt.drift*7);
+      ctx.beginPath();ctx.arc(pt.x*W,pt.y*H,pt.r,0,6.29);
+      ctx.fillStyle=`rgba(255,${140+Math.round(70*flick)},40,${(.25+.55*flick).toFixed(2)})`;
+      ctx.shadowColor="rgba(255,90,31,.9)";ctx.shadowBlur=9;ctx.fill();ctx.shadowBlur=0;
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
 function goPizza(i){
   const total=wrap.offsetHeight-innerHeight;
   scrollTo({top:wrap.offsetTop + total*(i/(PIZZAS.length-1)),behavior:"smooth"});
@@ -387,7 +490,7 @@ document.getElementById("stage").addEventListener("touchstart",e=>{tx=e.touches[
 document.getElementById("stage").addEventListener("touchend",e=>{
   const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.6){
-    goPizza(Math.min(PIZZAS.length-1,Math.max(0,activeIdx+(dx<0?1:-1))));
+    spinVel+=(dx<0?-1:1)*7; goPizza(Math.min(PIZZAS.length-1,Math.max(0,activeIdx+(dx<0?1:-1))));
   }
 },{passive:true});
 
@@ -497,11 +600,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 /* apoio a teste visual: ?pizza=2 abre já na terceira pizza girada */
 const qp=new URLSearchParams(location.search).get("pizza");
-renderStage(); syncCart();
+cur=targetProgress(); requestAnimationFrame(frame); syncCart();
 if(qp!==null){
   const i=Math.min(PIZZAS.length-1,Math.max(0,parseInt(qp,10)||0));
   setTimeout(()=>{ document.documentElement.style.scrollBehavior="auto"; const total=wrap.offsetHeight-innerHeight;
-    scrollTo({top:wrap.offsetTop+total*(i/(PIZZAS.length-1)),behavior:"auto"}); renderStage(); },60);
+    scrollTo({top:wrap.offsetTop+total*(i/(PIZZAS.length-1)),behavior:"auto"}); cur=targetProgress(); },60);
 }
 </script>
 </body>
