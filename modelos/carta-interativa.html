@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forno &amp; Brasa — Carta interativa (modelo demonstrativo)</title>
+<meta name="description" content="Modelo demonstrativo de carta interativa para restaurante e pizzaria: gire com o dedo, toque no prato, veja ingredientes e alérgenos, monte o pedido e reserve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c120b;--cream:#faf3e7;--paper:#fffaf0;--accent:#c2410c;--accent2:#ea580c;--gold:#d97706;--muted:#7c6a58;--line:#ead9c2;--ok:#15803d;--radius:22px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,serif}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0}
+.demo-badge{background:var(--ink);color:#fde68a;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.45rem 1rem}
+header.hero{position:relative;padding:1.1rem 1.1rem 0;max-width:1100px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-family:Fraunces,serif;font-size:1.35rem;font-weight:700}
+.logo span{color:var(--accent)}
+.reserve-btn{background:var(--ink);color:var(--cream);padding:.65rem 1.1rem;border-radius:999px;font-weight:700;font-size:.85rem}
+.hero-grid{display:grid;gap:1rem;margin-top:1.2rem}
+@media(min-width:820px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{color:var(--muted);font-size:1.02rem;line-height:1.55;max-width:34rem}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+.btn{background:var(--accent);color:#fff;padding:.9rem 1.4rem;border-radius:999px;font-weight:800;font-size:.95rem;box-shadow:0 12px 28px rgba(194,65,12,.32);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink)}
+.hero-img{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(28,18,11,.28);aspect-ratio:4/3}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.stats{display:flex;gap:1.6rem;margin-top:1.2rem}
+.stats b{font-family:Fraunces,serif;font-size:1.4rem;display:block}
+.stats span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+section{max-width:1100px;margin:auto;padding:2.2rem 1.1rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:.92rem}
+.cats{display:flex;gap:.55rem;overflow-x:auto;padding:1rem 0 .4rem;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:.6rem 1.15rem;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:.88rem;transition:all .15s}
+.cat.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+/* carrossel giratório */
+.wheel-wrap{position:relative;margin-top:.6rem}
+.wheel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem .2rem 1.4rem;scrollbar-width:none;cursor:grab}
+.wheel::-webkit-scrollbar{display:none}
+.wheel.dragging{cursor:grabbing;scroll-snap-type:none}
+.dish{flex:0 0 min(78vw,320px);scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(28,18,11,.13);text-align:left;transition:transform .25s;padding:0;color:inherit}
+.dish:active{transform:scale(.985)}
+.dish .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tag{position:absolute;top:.7rem;left:.7rem;background:rgba(28,18,11,.82);color:#fde68a;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px;backdrop-filter:blur(4px)}
+.dish .info{padding:1rem 1.1rem 1.15rem}
+.dish h3{font-size:1.25rem;margin-bottom:.3rem}
+.dish .desc{color:var(--muted);font-size:.87rem;line-height:1.45;min-height:2.5em}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem}
+.price{font-family:Fraunces,serif;font-size:1.35rem;font-weight:700;color:var(--accent)}
+.add{background:var(--accent);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.4rem;font-weight:700;line-height:1;box-shadow:0 8px 20px rgba(194,65,12,.35)}
+.dots{display:flex;gap:.4rem;justify-content:center}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .25s}
+.dot.active{width:26px;background:var(--accent)}
+.hint{text-align:center;color:var(--muted);font-size:.8rem;margin-top:.55rem;font-weight:600}
+/* lista completa */
+.list{display:grid;gap:.8rem;margin-top:1rem}
+@media(min-width:820px){.list{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:.95rem;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:.8rem;text-align:left;color:inherit;width:100%;align-items:center}
+.item img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:0 0 auto}
+.item h3{font-size:1.02rem}
+.item p{color:var(--muted);font-size:.8rem;line-height:1.4;margin:.2rem 0}
+.item .price{font-size:1.05rem}
+.item .add{margin-left:auto;flex:0 0 auto;width:38px;height:38px}
+/* forno / reserva */
+.oven{border-radius:28px;overflow:hidden;position:relative;margin-top:1rem;box-shadow:0 24px 50px rgba(28,18,11,.25)}
+.oven img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.oven .cap{position:absolute;inset:auto 0 0;padding:2.2rem 1.3rem 1.2rem;background:linear-gradient(transparent,rgba(20,11,5,.88));color:#fff}
+.oven h3{font-size:1.6rem}
+.oven p{opacity:.88;font-size:.9rem;max-width:30rem;line-height:1.5}
+.reserve{background:var(--ink);color:var(--cream);border-radius:28px;padding:1.6rem 1.3rem;margin-top:1rem}
+.reserve h2{font-size:1.8rem;margin-bottom:.4rem}
+.reserve p{opacity:.75;font-size:.92rem;line-height:1.5}
+.form{display:grid;gap:.7rem;margin-top:1.1rem}
+@media(min-width:640px){.form{grid-template-columns:repeat(4,1fr)}}
+.form label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;display:block;margin-bottom:.35rem}
+.form input,.form select{width:100%;padding:.85rem .9rem;border-radius:14px;border:1px solid rgba(250,243,231,.25);background:rgba(250,243,231,.08);color:var(--cream);font-family:inherit;font-size:.95rem;color-scheme:dark}
+footer{max-width:1100px;margin:auto;padding:2.4rem 1.1rem 7.5rem;color:var(--muted);font-size:.85rem;line-height:1.6}
+footer b{color:var(--ink)}
+/* barra carrinho */
+.cartbar{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--ink);color:var(--cream);border-radius:999px;padding:.65rem .65rem .65rem 1.3rem;display:flex;align-items:center;gap:1rem;box-shadow:0 24px 50px rgba(28,18,11,.4);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:40}
+.cartbar.show{transform:none}
+.cartbar .tot{font-family:Fraunces,serif;font-size:1.25rem;font-weight:700}
+.cartbar small{display:block;opacity:.65;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.cartbar button{margin-left:auto;background:var(--accent2);color:#fff;font-weight:800;padding:.85rem 1.35rem;border-radius:999px;font-size:.92rem}
+/* sheet detalhe / carrinho */
+.overlay{position:fixed;inset:0;background:rgba(20,11,5,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:620px;margin:auto;background:var(--paper);border-radius:28px 28px 0 0;max-height:92dvh;overflow-y:auto;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);z-index:51;padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+.sheet.open{transform:none}
+.sheet .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.sheet .ph img{width:100%;height:100%;object-fit:cover}
+.close{position:absolute;top:.9rem;right:.9rem;width:40px;height:40px;border-radius:50%;background:rgba(28,18,11,.75);color:#fff;font-size:1.15rem;backdrop-filter:blur(4px)}
+.sheet .body{padding:1.2rem 1.3rem 0}
+.sheet h2{font-size:1.9rem;line-height:1.05}
+.sheet .desc{color:var(--muted);line-height:1.55;margin:.55rem 0 1rem;font-size:.95rem}
+.sheet h4{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:1rem 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{background:#fff;border:1px solid var(--line);padding:.42rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600}
+.chip.warn{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.qty-row{display:flex;align-items:center;gap:1rem;margin:1.3rem 0 1rem}
+.qty{display:flex;align-items:center;gap:.9rem;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.35rem .6rem}
+.qty button{width:36px;height:36px;border-radius:50%;background:var(--cream);font-size:1.2rem;font-weight:800}
+.qty b{font-size:1.1rem;min-width:1.4rem;text-align:center}
+.big-add{flex:1;background:var(--accent);color:#fff;font-weight:800;padding:1rem;border-radius:999px;font-size:1rem;box-shadow:0 14px 30px rgba(194,65,12,.35)}
+.cart-line{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.cart-line img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.cart-line h4{margin:0;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.cart-line small{color:var(--muted)}
+.cart-line .qty{margin-left:auto;padding:.2rem .4rem}
+.cart-line .qty button{width:30px;height:30px}
+.total-row{display:flex;justify-content:space-between;font-family:Fraunces,serif;font-size:1.4rem;font-weight:700;padding:1rem 0}
+.wa-btn{width:100%;background:var(--ok);color:#fff;font-weight:800;padding:1.05rem;border-radius:999px;font-size:1rem;box-shadow:0 14px 30px rgba(21,128,61,.32)}
+.empty{text-align:center;color:var(--muted);padding:2rem 0;line-height:1.6}
+.toast{position:fixed;top:1rem;left:50%;transform:translate(-50%,-300%);background:var(--ink);color:var(--cream);padding:.8rem 1.3rem;border-radius:999px;font-weight:700;font-size:.88rem;z-index:60;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 18px 40px rgba(28,18,11,.35);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="demo-badge">Modelo demonstrativo · restaurante e preços fictícios</div>
+
+<header class="hero">
+  <div class="topbar">
+    <div class="logo">Forno <span>&amp;</span> Brasa</div>
+    <button class="reserve-btn" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar mesa</button>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Pizzaria napolitana · Bauru / Agudos</div>
+      <h1>A carta que <em>gira</em> no seu dedo.</h1>
+      <p>Nada de PDF que ninguém abre. Gire, toque no prato, veja ingredientes e alérgenos, monte o pedido e envie pelo WhatsApp — sem baixar nada.</p>
+      <div class="hero-cta">
+        <button class="btn" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Ver a carta</button>
+        <button class="btn ghost" onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+      <div class="stats">
+        <div><b>450°C</b><span>Forno a lenha</span></div>
+        <div><b>90 seg</b><span>Por pizza</span></div>
+        <div><b>48h</b><span>Fermentação</span></div>
+      </div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop" alt="Pizza napolitana saindo do forno"></div>
+  </div>
+</header>
+
+<section id="carta">
+  <div class="sec-head reveal">
+    <div><h2>Gire e escolha</h2><p>Arraste para o lado ou toque num prato para ver tudo.</p></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="wheel-wrap">
+    <div class="wheel" id="wheel"></div>
+    <div class="dots" id="dots"></div>
+    <div class="hint">← arraste com o dedo →</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head reveal"><div><h2>Carta completa</h2><p>Toque para ingredientes, alérgenos e preço.</p></div></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section>
+  <div class="oven reveal">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Salão do restaurante à noite">
+    <div class="cap">
+      <h3>O forno, a carta inteira e a reserva — numa página só.</h3>
+      <p>É assim que a sua pizzaria aparece no celular do cliente: bonita, rápida e pronta para pedir.</p>
+    </div>
+  </div>
+
+  <div class="reserve reveal" id="reserva">
+    <h2>Reserve sua mesa</h2>
+    <p>Escolha dia, horário e quantas pessoas. A confirmação chega no WhatsApp do restaurante.</p>
+    <div class="form">
+      <div><label for="r-nome">Nome</label><input id="r-nome" placeholder="Seu nome"></div>
+      <div><label for="r-data">Data</label><input id="r-data" type="date"></div>
+      <div><label for="r-hora">Horário</label>
+        <select id="r-hora"><option>18:30</option><option>19:00</option><option selected>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+      <div><label for="r-pessoas">Pessoas</label>
+        <select id="r-pessoas"><option>2 pessoas</option><option>3 pessoas</option><option selected>4 pessoas</option><option>5 pessoas</option><option>6+ pessoas</option></select></div>
+    </div>
+    <button class="btn" style="margin-top:1.1rem;width:100%" onclick="reservar()">Confirmar reserva pelo WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <b>Forno &amp; Brasa</b> — modelo demonstrativo criado por Sebastian Zambrano para restaurantes e pizzarias de Bauru, Agudos e todo o Brasil.<br>
+  Pratos, preços e fotos são de exemplo. A sua carta entra com os seus pratos, suas fotos e o seu WhatsApp.
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div><small id="cart-count">0 itens</small><span class="tot" id="cart-total">R$ 0,00</span></div>
+  <button onclick="openCart()">Ver pedido</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSheets()"></div>
+
+<div class="sheet" id="dish-sheet" role="dialog" aria-modal="true">
+  <div class="ph"><img id="d-img" alt=""><button class="close" onclick="closeSheets()">✕</button></div>
+  <div class="body">
+    <h2 id="d-name"></h2>
+    <p class="desc" id="d-desc"></p>
+    <h4>Ingredientes</h4><div class="chips" id="d-ing"></div>
+    <h4>Alérgenos</h4><div class="chips" id="d-alg"></div>
+    <div class="qty-row">
+      <div class="qty"><button onclick="changeQty(-1)">−</button><b id="d-qty">1</b><button onclick="changeQty(1)">+</button></div>
+      <button class="big-add" id="d-add" onclick="addCurrent()"></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="cart-sheet" role="dialog" aria-modal="true">
+  <div class="body" style="padding-top:1.4rem">
+    <h2>Seu pedido</h2>
+    <div id="cart-lines"></div>
+    <div class="total-row"><span>Total</span><span id="cart-sheet-total">R$ 0,00</span></div>
+    <button class="wa-btn" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:.8rem">Modelo demonstrativo: o pedido abre no WhatsApp com tudo preenchido.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Adicionado ao pedido</div>
+
+<script>
+const WHATSAPP = "5514991246031"; // modelo: trocar pelo WhatsApp do restaurante
+const MENU = [
+ {id:1,cat:"Pizzas",name:"Margherita da Casa",desc:"Molho de tomate pelati, muçarela de búfala, manjericão fresco e azeite extravirgem.",price:54.9,tag:"Mais pedida",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=900&auto=format&fit=crop",ing:["Massa 48h","Tomate pelati","Muçarela de búfala","Manjericão","Azeite"],alg:["Glúten","Leite"]},
+ {id:2,cat:"Pizzas",name:"Pepperoni & Mel Picante",desc:"Pepperoni crocante, muçarela, mel com pimenta e orégano fresco.",price:64.9,tag:"Assinatura",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=900&auto=format&fit=crop",ing:["Massa 48h","Pepperoni","Muçarela","Mel picante","Orégano"],alg:["Glúten","Leite"]},
+ {id:3,cat:"Pizzas",name:"Quatro Queijos Trufada",desc:"Muçarela, gorgonzola, parmesão, catupiry e fio de azeite trufado.",price:69.9,tag:"Premium",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=900&auto=format&fit=crop",ing:["Massa 48h","Muçarela","Gorgonzola","Parmesão","Catupiry","Azeite trufado"],alg:["Glúten","Leite"]},
+ {id:4,cat:"Pizzas",name:"Vegetariana do Forno",desc:"Abobrinha, berinjela, pimentões assados, cebola roxa e muçarela.",price:58.9,tag:"Vegetariana",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=900&auto=format&fit=crop",ing:["Massa 48h","Abobrinha","Berinjela","Pimentões","Cebola roxa","Muçarela"],alg:["Glúten","Leite"]},
+ {id:5,cat:"Massas",name:"Tagliatelle al Ragù",desc:"Massa fresca da casa com ragù de carne cozido por 6 horas.",price:62.9,tag:"Da casa",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=900&auto=format&fit=crop",ing:["Massa fresca","Ragù de carne","Parmesão","Manjericão"],alg:["Glúten","Ovo","Leite"]},
+ {id:6,cat:"Entradas",name:"Burrata & Tomate Confit",desc:"Burrata cremosa, tomate confit, pesto e focaccia da casa.",price:42.9,tag:"Para começar",img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=900&auto=format&fit=crop",ing:["Burrata","Tomate confit","Pesto","Focaccia"],alg:["Glúten","Leite","Castanhas"]},
+ {id:7,cat:"Entradas",name:"Bruschetta Rústica",desc:"Pão de fermentação natural, tomate, alho confit e manjericão.",price:29.9,tag:"Clássica",img:"https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&w=900&auto=format&fit=crop",ing:["Pão rústico","Tomate","Alho confit","Manjericão"],alg:["Glúten"]},
+ {id:8,cat:"Sobremesas",name:"Tiramisù Clássico",desc:"Mascarpone, café espresso, cacau belga e biscoito champagne.",price:34.9,tag:"Imperdível",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=900&auto=format&fit=crop",ing:["Mascarpone","Café","Cacau","Biscoito champagne"],alg:["Glúten","Leite","Ovo"]},
+ {id:9,cat:"Bebidas",name:"Limonada Siciliana",desc:"Limão siciliano, hortelã e água com gás. Refrescante de verdade.",price:16.9,tag:"Refrescante",img:"https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=900&auto=format&fit=crop",ing:["Limão siciliano","Hortelã","Água com gás"],alg:["Sem alérgenos"]}
+];
+const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let activeCat = "Tudo", current = null, qty = 1;
+const cart = new Map();
+const catsEl=document.getElementById("cats"), wheel=document.getElementById("wheel"), list=document.getElementById("list"), dots=document.getElementById("dots");
+
+["Tudo",...new Set(MENU.map(d=>d.cat))].forEach(c=>{
+  const b=document.createElement("button"); b.className="cat"+(c===activeCat?" active":""); b.textContent=c;
+  b.onclick=()=>{activeCat=c;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x.textContent===c));render();};
+  catsEl.appendChild(b);
+});
+
+function dishCard(d){
+  return `<button class="dish" onclick="openDish(${d.id})">
+    <span class="ph"><img src="${d.img}" alt="${d.name}" loading="lazy"><span class="tag">${d.tag}</span></span>
+    <span class="info" style="display:block"><h3>${d.name}</h3><span class="desc" style="display:block">${d.desc}</span>
+    <span class="row"><span class="price">${fmt(d.price)}</span><span class="add" onclick="event.stopPropagation();quickAdd(${d.id})">+</span></span></span>
+  </button>`;
+}
+function render(){
+  const items = MENU.filter(d=>activeCat==="Tudo"||d.cat===activeCat);
+  wheel.innerHTML = items.map(dishCard).join("");
+  dots.innerHTML = items.map((_,i)=>`<span class="dot${i===0?" active":""}"></span>`).join("");
+  list.innerHTML = items.map(d=>`<button class="item" onclick="openDish(${d.id})">
+    <img src="${d.img}" alt="${d.name}" loading="lazy">
+    <span><h3>${d.name}</h3><p>${d.desc}</p><span class="price">${fmt(d.price)}</span></span>
+    <span class="add" onclick="event.stopPropagation();quickAdd(${d.id})">+</span></button>`).join("");
+  wheel.scrollLeft = 0;
+}
+wheel.addEventListener("scroll",()=>{
+  const card = wheel.querySelector(".dish"); if(!card) return;
+  const i = Math.round(wheel.scrollLeft/(card.offsetWidth+16));
+  dots.querySelectorAll(".dot").forEach((d,j)=>d.classList.toggle("active",j===i));
+},{passive:true});
+/* arrastar com mouse (desktop) */
+let down=false,startX=0,startL=0,moved=false;
+wheel.addEventListener("pointerdown",e=>{down=true;moved=false;startX=e.clientX;startL=wheel.scrollLeft;wheel.classList.add("dragging")});
+window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;wheel.scrollLeft=startL-dx});
+window.addEventListener("pointerup",()=>{down=false;wheel.classList.remove("dragging")});
+wheel.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+
+function openDish(id){
+  current = MENU.find(d=>d.id===id); qty = 1;
+  document.getElementById("d-img").src = current.img;
+  document.getElementById("d-name").textContent = current.name;
+  document.getElementById("d-desc").textContent = current.desc;
+  document.getElementById("d-ing").innerHTML = current.ing.map(i=>`<span class="chip">${i}</span>`).join("");
+  document.getElementById("d-alg").innerHTML = current.alg.map(a=>`<span class="chip warn">⚠ ${a}</span>`).join("");
+  updateQty();
+  show("dish-sheet");
+}
+function updateQty(){
+  document.getElementById("d-qty").textContent = qty;
+  document.getElementById("d-add").textContent = `Adicionar · ${fmt(current.price*qty)}`;
+}
+function changeQty(d){ qty=Math.max(1,Math.min(20,qty+d)); updateQty(); }
+function quickAdd(id){ addToCart(id,1); }
+function addCurrent(){ addToCart(current.id,qty); closeSheets(); }
+function addToCart(id,n){
+  cart.set(id,(cart.get(id)||0)+n); syncCart();
+  const t=document.getElementById("toast");
+  t.textContent = MENU.find(d=>d.id===id).name+" adicionado ao pedido";
+  t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800);
+}
+function cartTotals(){
+  let count=0,total=0;
+  cart.forEach((n,id)=>{count+=n;total+=MENU.find(d=>d.id===id).price*n});
+  return {count,total};
+}
+function syncCart(){
+  const {count,total}=cartTotals();
+  document.getElementById("cartbar").classList.toggle("show",count>0);
+  document.getElementById("cart-count").textContent = count+(count===1?" item":" itens");
+  document.getElementById("cart-total").textContent = fmt(total);
+  document.getElementById("cart-sheet-total").textContent = fmt(total);
+  const lines=document.getElementById("cart-lines");
+  if(!count){lines.innerHTML='<div class="empty">Seu pedido está vazio.<br>Gire a carta e toque num prato.</div>';return;}
+  lines.innerHTML=[...cart.entries()].map(([id,n])=>{const d=MENU.find(x=>x.id===id);return `
+    <div class="cart-line"><img src="${d.img}" alt=""><div><h4>${d.name}</h4><small>${fmt(d.price)} cada</small></div>
+    <div class="qty"><button onclick="setQty(${id},${n-1})">−</button><b>${n}</b><button onclick="setQty(${id},${n+1})">+</button></div></div>`}).join("");
+}
+function setQty(id,n){ if(n<=0)cart.delete(id); else cart.set(id,n); syncCart(); }
+function show(id){
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById(id).classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeSheets(){
+  document.getElementById("overlay").classList.remove("open");
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+  document.body.style.overflow="";
+}
+function openCart(){ syncCart(); show("cart-sheet"); }
+function sendOrder(){
+  const {count,total}=cartTotals(); if(!count)return;
+  const lines=[...cart.entries()].map(([id,n])=>{const d=MENU.find(x=>x.id===id);return `• ${n}x ${d.name} — ${fmt(d.price*n)}`});
+  const msg=`Olá, Forno & Brasa! Quero fazer um pedido pela carta interativa:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function reservar(){
+  const nome=document.getElementById("r-nome").value.trim()||"Cliente";
+  const data=document.getElementById("r-data").value;
+  const hora=document.getElementById("r-hora").value;
+  const pessoas=document.getElementById("r-pessoas").value;
+  const dataFmt=data?data.split("-").reverse().join("/"):"data a combinar";
+  const msg=`Olá, Forno & Brasa! Sou ${nome} e quero reservar uma mesa para ${pessoas} no dia ${dataFmt} às ${hora}. Podem confirmar?`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+document.getElementById("r-data").value = new Date().toISOString().slice(0,10);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render(); syncCart();
+</script>
+</body>
+</html>
